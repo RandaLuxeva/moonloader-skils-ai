@@ -71,7 +71,7 @@ git clone https://github.com/RandaLuxeva/moonloader-skils-ai.git "$env:USERPROFI
 | File | Cakupan |
 | :--- | :--- |
 | [`01-core-lifecycle-and-threads.md`](skills/moonloader-dev/guides/01-core-lifecycle-and-threads.md) | LuaJIT 5.1, `main()`, `wait()`, `lua_thread`, `thisScript()`, `EXPORTS`/`import()`, event, JSON, `effil` HTTP |
-| [`02-conditionals-and-checks.md`](skills/moonloader-dev/guides/02-conditionals-and-checks.md) | Cara kerja `if`, multi-return guard, input (`isKeyDown`, `wasKeyPressed`, `isWidgetPressed`), dan 313 fungsi `is*`/`has*`/`does*`/`sampIs*` |
+| [`02-conditionals-and-checks.md`](skills/moonloader-dev/guides/02-conditionals-and-checks.md) | Cara kerja `if`, multi-return guard, input (`isKeyDown`, `wasKeyPressed`, `isWidgetPressed`), dan fungsi `is*`/`has*`/`does*`/`sampIs*` utama |
 | [`03-gtasa-entities-and-world.md`](skills/moonloader-dev/guides/03-gtasa-entities-and-world.md) | Ped (`char`), Vehicle (`car`), Object, Pickup, Blip, Camera, proyeksi 3D ke 2D, `processLineOfSight`, dan `setGameKeyState` |
 | [`04-sampfuncs-and-dialogs.md`](skills/moonloader-dev/guides/04-sampfuncs-and-dialogs.md) | API SAMPFUNCS (`samp*`), dialog, TextDraw, 3D Text, sync forcing, DXUT, dan `rkeys` |
 | [`05-samp-lua-raklua-and-cef.md`](skills/moonloader-dev/guides/05-samp-lua-raklua-and-cef.md) | Callback server Pawn ke RPC, semua event `samp.events`, struct sync FFI, `RakLua`, dan Packet `220` CEF |
@@ -83,17 +83,15 @@ git clone https://github.com/RandaLuxeva/moonloader-skils-ai.git "$env:USERPROFI
 ### Referensi Pencarian (`skills/moonloader-dev/lookup/`)
 
 - [`moonloader-api-signatures.md`](skills/moonloader-dev/lookup/moonloader-api-signatures.md): 1.960 signature API MoonLoader dari `wiki.blast.hk/moonloader/scripting-api`
-- [`opcodes-to-lua.md`](skills/moonloader-dev/lookup/opcodes-to-lua.md): 2.347 pemetaan Opcode CLEO / GTA:SA / SAMPFUNCS ke Lua
+- [`opcodes-to-lua.md`](skills/moonloader-dev/lookup/opcodes-to-lua.md): 1.898 pemetaan Opcode CLEO / GTA:SA / SAMPFUNCS ke Lua
 
 ### Contoh Script (`skills/moonloader-dev/examples/`)
 
 - [`conditionals-and-checks.lua`](skills/moonloader-dev/examples/conditionals-and-checks.lua)
 - [`crossplatform-mimgui-menu.lua`](skills/moonloader-dev/examples/crossplatform-mimgui-menu.lua)
-- [`android-monet-widget.lua`](skills/moonloader-dev/examples/android-monet-widget.lua)
 - [`esp-drawlist-overlay.lua`](skills/moonloader-dev/examples/esp-drawlist-overlay.lua)
 - [`samp-events-filter.lua`](skills/moonloader-dev/examples/samp-events-filter.lua)
 - [`raknet-bitstream-and-cef.lua`](skills/moonloader-dev/examples/raknet-bitstream-and-cef.lua)
-- [`vehicle-world-utilities.lua`](skills/moonloader-dev/examples/vehicle-world-utilities.lua)
 - [`async-http-effil.lua`](skills/moonloader-dev/examples/async-http-effil.lua)
 
 ---

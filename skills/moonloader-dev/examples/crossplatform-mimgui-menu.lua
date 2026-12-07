@@ -1,6 +1,6 @@
 script_name('Cross-Platform Menu Example')
 script_author('moonloader-dev')
-script_version('1.0.0')
+script_version('1.1.0')
 
 require('lib.moonloader')
 local imgui = require('mimgui')
@@ -12,6 +12,7 @@ encoding.default = 'CP1251'
 local u8 = encoding.UTF8
 
 local isAndroid = MONET_VERSION ~= nil
+local widgets = isAndroid and require('widgets') or nil
 local vk = (not isAndroid) and require('vkeys') or nil
 
 local CONFIG_NAME = 'crossplatform_menu.ini'
@@ -49,15 +50,14 @@ imgui.OnFrame(
         imgui.SetNextWindowSize(imgui.ImVec2(360 * dpi, 240 * dpi), imgui.Cond.FirstUseEver)
 
         if imgui.Begin(u8('Cross-Platform Menu'), ui.open, imgui.WindowFlags.NoCollapse) then
-            local platformLabel = isAndroid and ('Android MonetLoader ' .. tostring(MONET_VERSION)) or 'PC MoonLoader'
-            imgui.Text(u8('Platform: ' .. platformLabel))
+            imgui.Text(u8(isAndroid and ('Android MonetLoader ' .. tostring(MONET_VERSION)) or 'PC MoonLoader'))
             imgui.Separator()
 
             imgui.Checkbox(u8('Enable Helper'), ui.enabled)
             imgui.SliderInt(u8('Interval (ms)'), ui.intervalMs, 250, 5000)
             imgui.InputText(u8('Status Text'), ui.statusText, ffi.sizeof(ui.statusText))
 
-            if imgui.Button(u8('Save Settings'), imgui.ImVec2(-1, 36 * dpi)) then
+            if imgui.Button(u8('Save Settings'), imgui.ImVec2(-1, 38 * dpi)) then
                 cfg.settings.enabled = ui.enabled[0]
                 cfg.settings.intervalMs = ui.intervalMs[0]
                 cfg.settings.statusText = u8:decode(ffi.string(ui.statusText))
@@ -74,10 +74,7 @@ local function isTypingInGame()
     if sampIsChatInputActive() or sampIsDialogActive() then
         return true
     end
-    if isSampfuncsConsoleActive and isSampfuncsConsoleActive() then
-        return true
-    end
-    return false
+    return isSampfuncsConsoleActive and isSampfuncsConsoleActive() or false
 end
 
 function main()
@@ -89,12 +86,17 @@ function main()
         ui.open[0] = not ui.open[0]
     end)
 
-    sampAddChatMessage('{38BDF8}[Menu] {FFFFFF}Loaded. Use /cmenu' .. (isAndroid and '.' or ' or press F2.'), -1)
+    sampAddChatMessage('{38BDF8}[Menu] {FFFFFF}Loaded. Use /cmenu' .. (isAndroid and ' or touch phone.' or ' or press F2.'), -1)
 
     while true do
         wait(0)
-        if not isAndroid and not isTypingInGame() and wasKeyPressed(vk.VK_F2) then
-            ui.open[0] = not ui.open[0]
+        if not isTypingInGame() then
+            if isAndroid and widgets and isWidgetPressed(WIDGET_PHONE) then
+                ui.open[0] = not ui.open[0]
+                wait(350)
+            elseif (not isAndroid) and wasKeyPressed(vk.VK_F2) then
+                ui.open[0] = not ui.open[0]
+            end
         end
     end
 end

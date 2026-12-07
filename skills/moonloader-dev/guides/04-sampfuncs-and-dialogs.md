@@ -43,7 +43,7 @@ On Android MonetLoader, standard `samp*` chat/dialog/player/command functions ar
 
 - **Sync & RPC Helpers:** `sampForceOnfootSync()`, `sampForceVehicleSync(id)`, `sampForceAimSync()`, `sampForceStatsSync()`, `sampForceWeaponsSync()`, `sampForceTrailerSync(id)`, `sampForcePassengerSyncSeatId(id, seat)`, `sampForceUnoccupiedSyncSeatId(id, seat)`, `sampSendGiveDamage(id, dmg, weapon, bodypart)`, `sampSendTakeDamage(...)`, `sampSendDeathByPlayer(killerId, reason)`, `sampSendClickPlayer(id, src)`, `sampSendPickedUpPickup(id)`, `sampSendMenuSelectRow(row)`, `sampSendMenuQuit()`, `sampSendEditObject(...)`, `sampSendEditAttachedObject(...)`, `sampSendScmEvent(...)`, `sampSendRconCommand(cmd)`
 - **SAMPFUNCS Console:** `sampfuncsRegisterConsoleCommand(cmd, fn)`, `sampfuncsUnregisterConsoleCommand(cmd)`, `sampfuncsLog(msg)`, `isSampfuncsConsoleActive()`
-- **DXUT Dialogs (PC SAMPFUNCS):** `dxutCreateDialog(name)`, `dxutAddButton`, `dxutAddCheckbox`, `dxutAddEditbox`, `dxutAddListbox`, `dxutAddSlider`, `dxutAddStatic`, `dxutPopEvent(dialog)`, `dxutSetDialogVisible`, `dxutDeleteDialog` (for modern UIs prefer `mimgui` instead)
+- **Legacy DXUT (PC SAMPFUNCS):** `dxutCreateDialog`, `dxutPopEvent`, `dxutDeleteDialog` (for modern UIs prefer `mimgui`)
 - **Combo Hotkeys (`rkeys` module on PC):**
   ```lua
   local rkeys = require('rkeys')

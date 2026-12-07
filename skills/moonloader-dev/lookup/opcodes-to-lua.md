@@ -1,17 +1,13 @@
-# 10. Complete GTA:SA / CLEO / SAMPFUNCS Opcode -> MoonLoader Lua Table
+# Opcode -> MoonLoader Lua Table
 
-> Complete opcode-to-Lua mapping extracted from [wiki.blast.hk/ru/moonloader/opcodes](https://wiki.blast.hk/ru/moonloader/opcodes).
-> Total opcode entries indexed: `2347`
+> Mapped opcode-to-Lua entries from [wiki.blast.hk/ru/moonloader/opcodes](https://wiki.blast.hk/ru/moonloader/opcodes).
+> Mapped opcodes indexed: `1898`
 
 | Opcode | MoonLoader Lua Equivalent | Notes |
 | :--- | :--- | :--- |
-| `0000` | — | No purpose / unused |
 | `0001` | `wait(int time)` | Not included; use standard Lua / MoonLoader equivalents |
 | `0003` | `shakeCam(int shake)` |  |
-| `0052` | — | No purpose / unused |
 | `0053` | `Player player = createPlayer(Model modelId, float atX, float atY, float atZ)` |  |
-| `0092` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0093` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0094` | `math.abs` | Not included; use standard Lua / MoonLoader equivalents |
 | `0095` | `math.abs` | Not included; use standard Lua / MoonLoader equivalents |
 | `0096` | `math.abs` | Not included; use standard Lua / MoonLoader equivalents |
@@ -44,9 +40,6 @@
 | `00C0` | `setTimeOfDay(int hours, int minutes)` |  |
 | `00C1` | `int minutes = getMinutesToTimeOfDay(int hours, int minutes)` |  |
 | `00C2` | `bool result = isPointOnScreen(float sphereX, float sphereY, float sphereZ, float radius)` |  |
-| `00D6` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `00D7` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `00D8` | — | No purpose / unused |
 | `00D9` | `Vehicle car = storeCarCharIsIn(Ped ped)` |  |
 | `00DB` | `bool result = isCharInCar(Ped ped, Vehicle car)` |  |
 | `00DD` | `bool result = isCharInModel(Ped ped, Model carModel)` |  |
@@ -74,7 +67,6 @@
 | `0107` | `Object object = createObject(Model modelId, float atX, float atY, float atZ)` |  |
 | `0108` | `deleteObject(Object object)` |  |
 | `0109` | `givePlayerMoney(Player player, int money)` |  |
-| `010A` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `010B` | `int money = getPlayerMoney(Player player)` |  |
 | `010C` | `giveRemoteControlledCarToPlayer(Player player, float float2, float float3, float float4)` |  |
 | `010D` | `alterWantedLevel(Player player, int wantedLevel)` |  |
@@ -125,8 +117,6 @@
 | `0179` | `bool result = isCharTouchingObject(Ped ped, Object object)` |  |
 | `017B` | `setCharAmmo(Ped ped, int weapon, int ammo)` |  |
 | `0180` | `declareMissionFlag(VarId flag)` |  |
-| `0184` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0185` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0186` | `Marker marker = addBlipForCar(Vehicle car)` |  |
 | `0187` | `Marker marker = addBlipForChar(Ped ped)` |  |
 | `0188` | `Marker marker = addBlipForObject(Object object)` |  |
@@ -215,8 +205,6 @@
 | `0229` | `bool result = changeCarColour(Vehicle car, int primaryColor, int secondaryColor)` |  |
 | `022A` | `switchPedRoadsOn(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
 | `022B` | `switchPedRoadsOff(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
-| `0235` | — | No purpose / unused |
-| `0236` | — | No purpose / unused |
 | `0237` | `setGangWeapons(int gang, int weapons1, int weapons2, int weapons3)` |  |
 | `023B` | `bool result = isCharTouchingObjectOnFoot(Ped ped, Object object)` |  |
 | `023C` | `loadSpecialCharacter(GxtString gxtString, int id)` |  |
@@ -240,8 +228,6 @@
 | `029B` | `Object object = createObjectNoOffset(Model modelId, float atX, float atY, float atZ)` |  |
 | `02A0` | `bool result = isCharStopped(Ped ped)` |  |
 | `02A3` | `switchWidescreen(bool enable)` |  |
-| `02A4` | — | No purpose / unused |
-| `02A5` | — | No purpose / unused |
 | `02A7` | `Marker marker = addSpriteBlipForContactPoint(float atX, float atY, float atZ, int icon)` |  |
 | `02A8` | `Marker marker = addSpriteBlipForCoord(float atX, float atY, float atZ, int type)` |  |
 | `02A9` | `setCharOnlyDamagedByPlayer(Ped ped, bool enabled)` |  |
@@ -278,7 +264,6 @@
 | `02E9` | `bool result = hasCutsceneFinished()` |  |
 | `02EA` | `clearCutscene()` |  |
 | `02EB` | `restoreCameraJumpcut()` |  |
-| `02EC` | — | No purpose / unused |
 | `02ED` | `setCollectable1Total(int total)` |  |
 | `02EE` | `bool result = isProjectileInArea(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
 | `02F2` | `bool result = isCharModel(Ped ped, Model modelId)` |  |
@@ -297,7 +282,6 @@
 | `030D` | `setProgressTotal(int maxProgress)` |  |
 | `0317` | `registerMissionGiven()` |  |
 | `0318` | `registerMissionPassed(GxtString mission)` |  |
-| `0319` | — | No purpose / unused |
 | `031A` | `removeAllScriptFires()` |  |
 | `031D` | `bool result = hasCharBeenDamagedByWeapon(Ped ped, int weapon)` |  |
 | `031E` | `bool result = hasCarBeenDamagedByWeapon(Vehicle car, int weapon)` |  |
@@ -348,7 +332,6 @@
 | `037E` | `bool result = isSniperBulletInArea(float float1, float float2, float float3, float float4, float float5, float float6)` |  |
 | `0381` | `setObjectVelocity(Object object, float velocityInDirectionX, float velocityInDirectionY, float velocityInDirectionZ)` |  |
 | `0382` | `setObjectCollision(Object object, bool collision)` |  |
-| `0383` | — | No purpose / unused |
 | `0384` | `printStringInStringNow(GxtString gxtString, GxtString string, int time1, int time2)` |  |
 | `038A` | `bool result = isPointObscuredByAMissionEntity(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
 | `038B` | `loadAllModelsNow()` |  |
@@ -370,9 +353,6 @@
 | `03A1` | `drawSphere(float atX, float atY, float atZ, float radius)` |  |
 | `03A2` | `setCarStatus(Vehicle car, int action)` |  |
 | `03A3` | `bool result = isCharMale(Ped ped)` |  |
-| `03A4` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `03A7` | — | No purpose / unused |
-| `03A8` | — | No purpose / unused |
 | `03AA` | `policeRadioMessage(float float1, float float2, float float3)` |  |
 | `03AB` | `setCarStrong(Vehicle car, bool strong)` |  |
 | `03AD` | `switchRubbish(bool int1)` |  |
@@ -418,7 +398,6 @@
 | `03E5` | `printHelp(GxtString gxtString)` |  |
 | `03E6` | `clearHelp()` |  |
 | `03E7` | `flashHudObject(int hudComponent)` |  |
-| `03E8` | — | No purpose / unused |
 | `03EA` | `setGenerateCarsAroundCamera(bool int1)` |  |
 | `03EB` | `clearSmallPrints()` |  |
 | `03ED` | `setUpsidedownCarNotDamaged(Vehicle car, bool disableFlippedExplosion)` |  |
@@ -433,12 +412,8 @@
 | `03FE` | `setCharMoney(Ped ped, int money)` |  |
 | `0400` | `float X, float Y, float Z = getOffsetFromObjectInWorldCoords(Object object, float offsetX, float offsetY, float offsetZ)` |  |
 | `0407` | `float X, float Y, float Z = getOffsetFromCarInWorldCoords(Vehicle car, float offsetX, float offsetY, float offsetZ)` |  |
-| `0409` | — | No purpose / unused |
-| `040B` | — | No purpose / unused |
-| `040C` | — | No purpose / unused |
 | `040D` | `clearMissionAudio(int id)` |  |
 | `0414` | `setFreeHealthCare(Player player, bool free)` |  |
-| `0416` | — | No purpose / unused |
 | `0417` | `loadAndLaunchMissionInternal(int mission)` |  |
 | `0418` | `setObjectDrawLast(Object object, bool drawLast)` |  |
 | `041A` | `int ammo = getAmmoInCharWeapon(Ped ped, int int)` |  |
@@ -461,9 +436,6 @@
 | `0435` | `stopCredits()` |  |
 | `0436` | `bool result = areCreditsFinished()` |  |
 | `043C` | `setMusicDoesFade(bool enable)` |  |
-| `043E` | — | No purpose / unused |
-| `043F` | — | No purpose / unused |
-| `0440` | — | No purpose / unused |
 | `0441` | `Model modelId = getCarModel(Vehicle veh)` |  |
 | `0445` | `bool result = areAnyCarCheatsActivated()` |  |
 | `0446` | `setCharSuffersCriticalHits(Ped ped, bool enable)` |  |
@@ -472,16 +444,13 @@
 | `044B` | `bool result = isCharOnFoot(Ped ped)` |  |
 | `044D` | `loadSplashScreen(GxtString gxtString)` |  |
 | `0450` | `setJamesCarOnPathToPlayer(int int1)` |  |
-| `0451` | — | No purpose / unused |
 | `0453` | `setObjectRotation(Object object, float rotationX, float rotationY, float rotationZ)` |  |
 | `0454` | `float X, float Y, float Z = getDebugCameraCoordinates()` |  |
 | `0457` | `bool result = isPlayerTargettingChar(Player player, Ped ped)` |  |
 | `0458` | `bool result = isPlayerTargettingObject(Player player, Object object)` |  |
-| `0459` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `045A` | `displayTextWithNumber(float x, float y, GxtString gxtString, int number)` |  |
 | `045B` | `displayTextWith2Numbers(float x, float y, GxtString gxtString, int numbersX, int numbersY)` |  |
 | `045C` | `failCurrentMission()` |  |
-| `045D` | — | No purpose / unused |
 | `0460` | `setInterpolationParameters(float delay, int time)` |  |
 | `0463` | `float X, float Y, float Z = getDebugCameraPointAt()` |  |
 | `0464` | `attachCharToCar(Ped ped, Vehicle car, float offsetX, float offsetY, float offsetZ, int position, float shootingAngleLimit, int weapon)` |  |
@@ -504,7 +473,6 @@
 | `047A` | `bool result = isCharOnAnyBike(Ped ped)` |  |
 | `0480` | `bool result = canCharSeeDeadChar(Ped ped, int pedtype)` |  |
 | `0481` | `setEnterCarRangeMultiplier(float float1)` |  |
-| `0482` | — | No purpose / unused |
 | `0484` | `Vehicle car = getRemoteControlledCar(Player player)` |  |
 | `0485` | `bool result = isPcVersion()` |  |
 | `0488` | `bool result = isModelAvailable(Model modelId)` |  |
@@ -523,29 +491,16 @@
 | `049F` | `setObjectPathPosition(int int1, float float2)` |  |
 | `04A1` | `clearObjectPath(int int1)` |  |
 | `04A2` | `heliGotoCoords(Vehicle heli, float toX, float toY, float toZ, float altitudeMin, float altitudeMax)` |  |
-| `04A3` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04A4` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `04A5` | `float coordsX, float coordsY, float coordsZ = getDeadCharPickupCoords(Ped ped)` |  |
 | `04A6` | `Pickup pickup = createProtectionPickup(float atX, float atY, float atZ, int int4, int int5)` |  |
 | `04A7` | `bool result = isCharInAnyBoat(Ped ped)` |  |
 | `04A9` | `bool result = isCharInAnyHeli(Ped ped)` |  |
 | `04AB` | `bool result = isCharInAnyPlane(Ped ped)` |  |
 | `04AD` | `bool result = isCharInWater(Ped ped)` |  |
-| `04AE` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04AF` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B0` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B1` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B2` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B3` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B4` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B5` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B6` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `04B7` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `04B8` | `int weapon, int ammo, Model modelId = getCharWeaponInSlot(Ped ped, int slot)` |  |
 | `04B9` | `float float6, float float7, float float8, float float9, float float10, float float11, float float12 = getClosestStraightRoad(float atX, float atY, float atZ, float height, float radius)` |  |
 | `04BA` | `setCarForwardSpeed(Vehicle car, float speed)` |  |
 | `04BB` | `setInteriorVisible(int interior)` |  |
-| `04BC` | — | No purpose / unused |
 | `04BD` | `markCarAsConvoyCar(Vehicle car, bool convoy)` |  |
 | `04BE` | `resetHavocCausedByPlayer(int int1)` |  |
 | `04BF` | `int int2 = getHavocCausedByPlayer(int int1)` |  |
@@ -586,7 +541,6 @@
 | `04F0` | `bool result = isCharWaitingForWorldCollision(Ped ped)` |  |
 | `04F1` | `bool result = isCarWaitingForWorldCollision(Vehicle car)` |  |
 | `04F4` | `attachCharToObject(Ped ped, Object object, float offsetX, float offsetY, float offsetZ, int orientation, float angle, int lockWeapon)` |  |
-| `04F5` | — | No purpose / unused |
 | `04F7` | `displayNthOnscreenCounterWithString(VarId text, int type, int line, GxtString gxtString)` |  |
 | `04F8` | `addSetPiece(int type, float rectX1, float rectY1, float rectX2, float rectY2, float spawnAX, float spawnAY, float headedTowards1X, float headedTowards1Y, float spawnBX, float spawnBY, float headedTowards2X, float headedTowards2Y)` |  |
 | `04F9` | `setExtraColours(int color, bool fade)` |  |
@@ -597,16 +551,13 @@
 | `0501` | `setPlayerCanDoDriveBy(Player player, bool mode)` |  |
 | `0503` | `int handleAs = createSwatRope(int pedtype, Model modelId, float X, float Y, float Z)` |  |
 | `0506` | `setCarModelComponents(Model car, int variation1, int variation2)` |  |
-| `0507` | — | No purpose / unused |
 | `0508` | `closeAllCarDoors(Vehicle car)` |  |
 | `0509` | `float distance = getDistanceBetweenCoords2d(float x1, float y1, float x2, float y2)` |  |
 | `050A` | `float distance = getDistanceBetweenCoords3d(float x1, float y1, float z1, float x2, float y2, float z2)` |  |
-| `050B` | — | No purpose / unused |
 | `050E` | `sortOutObjectCollisionWithCar(Object object, Vehicle car)` |  |
 | `050F` | `int level = getMaxWantedLevel()` |  |
 | `0512` | `printHelpForever(GxtString text)` |  |
 | `0513` | `printHelpForeverWithNumber(GxtString text, int number)` |  |
-| `0515` | — | No purpose / unused |
 | `0517` | `Pickup pickup = createLockedPropertyPickup(float pX, float pY, float pZ, GxtString gxtString)` |  |
 | `0518` | `Pickup pickup = createForsalePropertyPickup(float pX, float pY, float pZ, int price, GxtString gxtString)` |  |
 | `0519` | `freezeCarPosition(Vehicle car, bool locked)` |  |
@@ -615,32 +566,18 @@
 | `051C` | `bool result = hasCarBeenDamagedByChar(Vehicle car, Ped byActor)` |  |
 | `051D` | `bool result = hasCarBeenDamagedByCar(Vehicle car, Vehicle byCar)` |  |
 | `051E` | `int radio = getRadioChannel()` |  |
-| `0521` | — | No purpose / unused |
-| `0522` | — | No purpose / unused |
-| `0523` | — | No purpose / unused |
-| `0524` | — | No purpose / unused |
-| `0525` | — | No purpose / unused |
 | `0526` | `setCharStayInCarWhenJacked(Ped ped, bool stay)` |  |
 | `052C` | `setPlayerDrunkenness(Player player, int drunk)` |  |
 | `053E` | `Vehicle car = getRandomCarOfTypeInAreaNoSave(float x1, float y1, float x2, float y2, Model modelId)` |  |
 | `053F` | `setCanBurstCarTires(Vehicle car, bool vulnerability)` |  |
-| `0540` | — | No purpose / unused |
 | `0541` | `fireHunterGun(Vehicle car)` |  |
-| `0545` | — | No purpose / unused |
 | `0547` | `bool result = isCharTouchingVehicle(Ped ped, Vehicle car)` |  |
-| `0548` | — | No purpose / unused |
 | `054A` | `setCharCanBeShotInVehicle(Ped ped, bool can)` |  |
-| `054B` | — | No purpose / unused |
 | `054C` | `loadMissionText(GxtString table)` |  |
-| `054D` | — | No purpose / unused |
 | `054E` | `clearCharLastDamageEntity(Ped ped)` |  |
 | `054F` | `clearCarLastDamageEntity(Vehicle car)` |  |
 | `0550` | `freezeObjectPosition(Object object, bool freeze)` |  |
-| `0551` | — | No purpose / unused |
-| `0552` | — | No purpose / unused |
 | `0555` | `removeWeaponFromChar(Ped ped, int weapon)` |  |
-| `0557` | — | No purpose / unused |
-| `055B` | — | No purpose / unused |
 | `055D` | `makePlayerFireProof(Player player, bool fireproof)` |  |
 | `055E` | `increasePlayerMaxHealth(Player player, int increase)` |  |
 | `055F` | `increasePlayerMaxArmour(Player player, int increase)` |  |
@@ -651,7 +588,6 @@
 | `0565` | `addExplosionNoSound(float pX, float pY, float pZ, int type)` |  |
 | `0566` | `linkObjectToInterior(Object object, int interior)` |  |
 | `0568` | `setCharNeverTargetted(Ped ped, bool untargetable)` |  |
-| `0569` | — | No purpose / unused |
 | `056A` | `bool result = wasCutsceneSkipped()` |  |
 | `056C` | `bool result = isCharInAnyPoliceVehicle(Ped ped)` |  |
 | `056D` | `bool result = doesCharExist(Ped ped)` |  |
@@ -660,28 +596,18 @@
 | `0572` | `setAllTaxisHaveNitro(bool toggle)` |  |
 | `0574` | `freezeCarPositionAndDontLoadCollision(Vehicle car, bool keep)` |  |
 | `0575` | `freezeCharPositionAndDontLoadCollision(Ped ped, bool keep)` |  |
-| `057B` | — | No purpose / unused |
-| `057D` | — | No purpose / unused |
 | `057E` | `setPlayerIsInStadium(bool set)` |  |
-| `057F` | — | No purpose / unused |
 | `0581` | `displayRadar(bool enable)` |  |
 | `0582` | `registerBestPosition(int stat, float float)` |  |
 | `0583` | `bool result = isPlayerInInfoZone(Player player, GxtString zone)` |  |
-| `0585` | — | No purpose / unused |
 | `0587` | `setLoadCollisionForCarFlag(Vehicle car, bool enable)` |  |
 | `0588` | `setLoadCollisionForCharFlag(Ped ped, bool enable)` |  |
 | `058A` | `addBigGunFlash(float fromX, float fromY, float fromZ, float toX, float toY, float toZ)` |  |
 | `058C` | `float progress = getProgressPercentage()` |  |
-| `058D` | — | No purpose / unused |
-| `058E` | — | No purpose / unused |
-| `0591` | — | No purpose / unused |
-| `0592` | — | No purpose / unused |
 | `0594` | `setVehicleToFadeIn(Vehicle car, int flag)` |  |
 | `0595` | `registerOddjobMissionPassed()` |  |
 | `0596` | `bool result = isPlayerInShortcutTaxi(Player player)` |  |
 | `0597` | `bool result = isCharDucking(Ped ped)` |  |
-| `059A` | — | No purpose / unused |
-| `059B` | — | No purpose / unused |
 | `059C` | `setOnscreenCounterFlashWhenFirstDisplayed(VarId text, bool flashing)` |  |
 | `059D` | `shuffleCardDecks(bool shuffle)` |  |
 | `059E` | `int card = fetchNextCard()` |  |
@@ -695,18 +621,7 @@
 | `05A6` | `float axisX, float axisY, float axisZ = getObjectRotationVelocity(Object object)` |  |
 | `05A7` | `addVelocityRelativeToObjectVelocity(Object object, float vecX, float vecY, float vecZ)` |  |
 | `05A8` | `float speed = getObjectSpeed(Object object)` |  |
-| `05A9` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `05AA` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `05AD` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `05AE` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `05B0` | `bool result, float X, float Y = get2dLinesIntersectPoint(float l1x1, float l1y1, float l1x2, float l1y2, float l2x1, float l2y1, float l2x2, float l2y2)` |  |
-| `05B1` | — | No purpose / unused |
-| `05B2` | — | No purpose / unused |
-| `05B3` | — | No purpose / unused |
-| `05B5` | — | No purpose / unused |
-| `05B6` | — | No purpose / unused |
-| `05B7` | — | No purpose / unused |
-| `05B8` | — | No purpose / unused |
 | `05B9` | `taskPause(Ped ped, int timeMS)` |  |
 | `05BA` | `taskStandStill(Ped ped, int timeMS)` |  |
 | `05BB` | `taskFallAndGetUp(Ped ped, bool int2, int time)` |  |
@@ -720,22 +635,17 @@
 | `05C3` | `taskCower(Ped ped)` |  |
 | `05C4` | `taskHandsUp(Ped ped, int timeMS)` |  |
 | `05C5` | `taskDuck(Ped ped, int timeMS)` |  |
-| `05C6` | — | No purpose / unused |
 | `05C7` | `taskUseAtm(Ped ped)` |  |
 | `05C8` | `taskScratchHead(Ped ped)` |  |
 | `05C9` | `taskLookAbout(Ped ped, int timeMS)` |  |
 | `05CA` | `taskEnterCarAsPassenger(Ped ped, Vehicle car, int time, int passengerSeat)` |  |
 | `05CB` | `taskEnterCarAsDriver(Ped ped, Vehicle car, int timeMS)` |  |
-| `05CC` | — | No purpose / unused |
 | `05CD` | `taskLeaveCar(Ped ped, Vehicle car)` |  |
-| `05CE` | — | No purpose / unused |
 | `05CF` | `taskLeaveCarAndFlee(Ped ped, Vehicle car, float X, float Y, float Z)` |  |
-| `05D0` | — | No purpose / unused |
 | `05D1` | `taskCarDriveToCoord(Ped ped, Vehicle car, float toX, float toY, float toZ, float speed, int int7, int model, int int9)` |  |
 | `05D2` | `taskCarDriveWander(Ped ped, Vehicle hijackCar, float searchRadius, int trafficBehavior)` |  |
 | `05D3` | `taskGoStraightToCoord(Ped ped, float toX, float toY, float toZ, int mode, int time)` |  |
 | `05D4` | `taskAchieveHeading(Ped ped, float angle)` |  |
-| `05D5` | — | No purpose / unused |
 | `05D6` | `flushRoute()` |  |
 | `05D7` | `extendRoute(float pointX, float pointY, float pointZ)` |  |
 | `05D8` | `taskFollowPointRoute(Ped ped, int flags1, int flags2)` |  |
@@ -746,18 +656,10 @@
 | `05DD` | `taskSmartFleeChar(Ped ped, Ped fromActor, float originRadius, int timelimit)` |  |
 | `05DE` | `taskWanderStandard(Ped ped)` |  |
 | `05E2` | `taskKillCharOnFoot(Ped ped, Ped killActor)` |  |
-| `05E5` | — | No purpose / unused |
-| `05E6` | — | No purpose / unused |
-| `05E7` | — | No purpose / unused |
-| `05E8` | — | No purpose / unused |
-| `05E9` | — | No purpose / unused |
-| `05EA` | — | No purpose / unused |
 | `05EB` | `startPlaybackRecordedCar(Vehicle car, int path)` |  |
 | `05EC` | `stopPlaybackRecordedCar(Vehicle car)` |  |
 | `05ED` | `pausePlaybackRecordedCar(Vehicle car)` |  |
 | `05EE` | `unpausePlaybackRecordedCar(Vehicle car)` |  |
-| `05EF` | — | No purpose / unused |
-| `05F0` | — | No purpose / unused |
 | `05F1` | `setCarEscortCarLeft(Vehicle car, Vehicle followCar)` |  |
 | `05F2` | `setCarEscortCarRight(Vehicle car, Vehicle followCar)` |  |
 | `05F3` | `setCarEscortCarRear(Vehicle car, Vehicle followCar)` |  |
@@ -781,31 +683,23 @@
 | `0605` | `taskPlayAnim(Ped ped, string animation, string IFP, float framedelta, bool loop, bool lockX, bool lockY, bool lockF, int time)` |  |
 | `0606` | `loadPathNodesInArea(float x1, float y1, float x2, float y2)` |  |
 | `0607` | `releasePathNodes()` |  |
-| `0608` | — | No purpose / unused |
-| `0609` | — | No purpose / unused |
 | `060A` | `int maker = loadCharDecisionMaker(int type)` |  |
 | `060B` | `setCharDecisionMaker(Ped ped, int maker)` |  |
-| `060C` | — | No purpose / unused |
 | `060D` | `setTextDropshadow(int shadow, int r, int g, int b, int a)` |  |
 | `060E` | `bool result = isPlaybackGoingOnForCar(Vehicle car)` |  |
 | `060F` | `setSenseRange(Ped ped, float accuracy)` |  |
-| `0610` | — | No purpose / unused |
 | `0611` | `bool result = isCharPlayingAnim(Ped ped, string animation)` |  |
 | `0612` | `setCharAnimPlayingFlag(Ped ped, string animation, bool flag)` |  |
 | `0613` | `float time = getCharAnimCurrentTime(Ped ped, string animation)` |  |
 | `0614` | `setCharAnimCurrentTime(Ped ped, string animation, float time)` |  |
 | `0615` | `int task = openSequenceTask()` |  |
 | `0616` | `closeSequenceTask(int task)` |  |
-| `0617` | — | No purpose / unused |
 | `0618` | `performSequenceTask(Ped ped, int task)` |  |
 | `0619` | `setCharCollision(Ped ped, bool enable)` |  |
 | `061A` | `float totalTime = getCharAnimTotalTime(Ped ped, string animation)` |  |
 | `061B` | `clearSequenceTask(int task)` |  |
-| `061C` | — | No purpose / unused |
 | `061D` | `int handle = addAttractor(float originX, float originY, float originZ, float zAngle, float unknownAngle, int taskSequence)` |  |
 | `061E` | `clearAttractor(int handle)` |  |
-| `061F` | — | No purpose / unused |
-| `0620` | — | No purpose / unused |
 | `0621` | `Ped ped = createCharAtAttractor(int pedtype, Model modelId, int ASOrigin, int task)` |  |
 | `0622` | `taskLeaveCarImmediately(Ped ped, Vehicle car)` |  |
 | `0623` | `incrementIntStat(int stat, int add)` |  |
@@ -816,9 +710,6 @@
 | `0628` | `registerFloatStat(int stat, float value)` |  |
 | `0629` | `setIntStat(int stat, int int)` |  |
 | `062A` | `setFloatStat(int stat, float float)` |  |
-| `062B` | — | No purpose / unused |
-| `062C` | — | No purpose / unused |
-| `062D` | — | No purpose / unused |
 | `062E` | `int status = getScriptTaskStatus(Ped ped, int task)` |  |
 | `062F` | `int group = createGroup(int type)` |  |
 | `0630` | `setGroupLeader(int group, Ped ped)` |  |
@@ -827,7 +718,6 @@
 | `0633` | `taskLeaveAnyCar(Ped ped)` |  |
 | `0634` | `taskKillCharOnFootWhileDucking(Ped ped, int weapon, int flags, int time, int chance)` |  |
 | `0635` | `taskAimGunAtChar(Ped ped, int aimAt, int timeMS)` |  |
-| `0636` | — | No purpose / unused |
 | `0637` | `taskGoToCoordWhileShooting(Ped ped, float toX, float toY, float toZ, int mode, float turnRadius, float stopRadius, int lookAtActor)` |  |
 | `0638` | `taskStayInSamePlace(Ped ped, bool stay)` |  |
 | `0639` | `taskTurnCharToFaceChar(Ped ped, int rotateTo)` |  |
@@ -836,34 +726,20 @@
 | `0646` | `int progess = getSequenceProgress(Ped ped)` |  |
 | `0647` | `clearLookAt(Ped ped)` |  |
 | `0648` | `setFollowNodeThresholdDistance(Ped ped, float dist)` |  |
-| `064A` | — | No purpose / unused |
 | `064B` | `Particle particle = createFxSystem(string particle, float pX, float pY, float pZ, int type)` |  |
 | `064C` | `playFxSystem(Particle particle)` |  |
-| `064D` | — | No purpose / unused |
 | `064E` | `stopFxSystem(Particle particle)` |  |
 | `064F` | `playAndKillFxSystem(Particle particle)` |  |
 | `0650` | `killFxSystem(Particle particle)` |  |
-| `0651` | — | No purpose / unused |
 | `0652` | `int stat = getIntStat(int stat)` |  |
 | `0653` | `float stat = getFloatStat(int stat)` |  |
 | `0654` | `setObjectRenderScorched(Object object, bool fireproof)` |  |
 | `0655` | `taskLookAtObject(Ped ped, int lookAt, int timeMS)` |  |
 | `0656` | `float float = limitAngle(float angle)` |  |
 | `0657` | `openCarDoor(Vehicle car, int door)` |  |
-| `0659` | — | No purpose / unused |
-| `065A` | — | No purpose / unused |
 | `065B` | `float X, float Y, float Z = getPickupCoordinates(Pickup pickup)` |  |
 | `065C` | `removeDecisionMaker(int maker)` |  |
-| `065D` | — | No purpose / unused |
-| `065E` | — | No purpose / unused |
-| `065F` | — | No purpose / unused |
-| `0660` | — | No purpose / unused |
-| `0661` | — | No purpose / unused |
-| `0662` | — | No purpose / unused |
-| `0663` | — | No purpose / unused |
-| `0664` | — | No purpose / unused |
 | `0665` | `Model modelId = getCharModel(Ped ped)` |  |
-| `0666` | — | No purpose / unused |
 | `0667` | `taskAimGunAtCoord(Ped ped, float atX, float atY, float atZ, int timeMS)` |  |
 | `0668` | `taskShootAtCoord(Ped ped, float atX, float atY, float atZ, int timeMS)` |  |
 | `0669` | `Particle particle = createFxSystemOnChar(string particle, Ped ped, float offsetX, float offsetY, float offsetZ, int type)` |  |
@@ -872,16 +748,11 @@
 | `066C` | `Particle particle = createFxSystemOnCarWithDirection(string particle, Vehicle car, float offsetX, float offsetY, float offsetZ, float rotationX, float rotationY, float rotationZ, int type)` |  |
 | `066D` | `Particle particle = createFxSystemOnObject(string particle, Object object, float offsetX, float offsetY, float offsetZ, int type)` |  |
 | `066E` | `Particle particle = createFxSystemOnObjectWithDirection(string particle, Object object, float offsetX, float offsetY, float offsetZ, float rotationX, float rotationY, float rotationZ, int flag)` |  |
-| `066F` | — | No purpose / unused |
-| `0670` | — | No purpose / unused |
-| `0671` | — | No purpose / unused |
 | `0672` | `taskDestroyCar(Ped ped, Vehicle car)` |  |
 | `0673` | `taskDiveAndGetUp(Ped ped, float toOffsetX, float toOffsetY, int time)` |  |
 | `0674` | `customPlateForNextCar(Model modelId, string numberplate)` |  |
-| `0675` | — | No purpose / unused |
 | `0676` | `taskShuffleToNextCarSeat(Ped ped, Vehicle car)` |  |
 | `0677` | `taskChatWithChar(Ped ped, int withActor, bool flag, int unknownFlag)` |  |
-| `0678` | — | No purpose / unused |
 | `0679` | `attachCameraToVehicle(Vehicle car, float offsetX, float offsetY, float offsetZ, float rotationX, float rotationY, float rotationZ, float tilt, int switchstyle)` |  |
 | `067A` | `attachCameraToVehicleLookAtVehicle(Vehicle car, float offsetX, float offsetY, float offsetZ, int toCar, float tilt, int switchstyle)` |  |
 | `067B` | `attachCameraToVehicleLookAtChar(Vehicle car, float offsetX, float offsetY, float offsetZ, Ped ped, float tilt, int switchstyle)` |  |
@@ -903,27 +774,17 @@
 | `068C` | `bool result = isPlayerTargettingAnything(Player player)` |  |
 | `068D` | `float X, float Y, float Z = getActiveCameraCoordinates()` |  |
 | `068E` | `float X, float Y, float Z = getActiveCameraPointAt()` |  |
-| `068F` | — | No purpose / unused |
 | `0697` | `popCarPanel(Vehicle car, int component, bool effectFlag)` |  |
 | `0698` | `fixCarPanel(Vehicle car, int componentB)` |  |
 | `0699` | `fixCarTire(Vehicle car, int tire)` |  |
 | `069A` | `attachObjectToObject(Object object, int toObject, float offsetX, float offsetY, float offsetZ, float rotationX, float rotationY, float rotationZ)` |  |
 | `069B` | `attachObjectToChar(Object object, Ped ped, float offsetX, float offsetY, float offsetZ, float rotationX, float rotationY, float rotationZ)` |  |
-| `069C` | — | No purpose / unused |
-| `069D` | — | No purpose / unused |
-| `069E` | — | No purpose / unused |
-| `069F` | — | No purpose / unused |
-| `06A0` | — | No purpose / unused |
-| `06A1` | — | No purpose / unused |
 | `06A2` | `float vecX, float vecY, float vecZ = getCarSpeedVector(Vehicle car)` |  |
 | `06A3` | `float mass = getCarMass(Vehicle car)` |  |
-| `06A4` | — | No purpose / unused |
 | `06A5` | `taskDiveFromAttachmentAndGetUp(Ped ped, int timeMS)` |  |
-| `06A6` | — | No purpose / unused |
 | `06A7` | `attachCharToBike(Ped ped, Vehicle car, float offsetX, float offsetY, float offsetZ, int position, float shootingAngle1, float shootingAngle2, int weapon)` |  |
 | `06A8` | `taskGotoCharOffset(Ped ped, int toActor, int timelimit, float approachDistance, float approachAngle)` |  |
 | `06A9` | `taskLookAtCoord(Ped ped, float toX, float toY, float toZ, int timeMS)` |  |
-| `06AA` | — | No purpose / unused |
 | `06AB` | `hideCharWeaponForScriptedCutscene(Ped ped, bool hide)` |  |
 | `06AC` | `float speed = getCharSpeed(Ped ped)` |  |
 | `06AD` | `setGroupDecisionMaker(int group, int maker)` |  |
@@ -950,17 +811,11 @@
 | `06C3` | `int num = getNumberOfFiresInRange(float atX, float atY, float atZ, float radius)` |  |
 | `06C4` | `Marker marker = addBlipForSearchlight(Searchlight searchlight)` |  |
 | `06C5` | `skipToEndAndStopPlaybackRecordedCar(Vehicle car)` |  |
-| `06C6` | — | No purpose / unused |
 | `06C7` | `taskCarTempAction(Ped ped, Vehicle car, int performAction, int timelimit)` |  |
 | `06C8` | `setLaRiots(bool enable)` |  |
 | `06C9` | `removeCharFromGroup(Ped ped)` |  |
 | `06CA` | `attachSearchlightToSearchlightObject(Searchlight searchlight, int tower, int housing, int bulb, float offsetX, float offsetY, float offsetZ)` |  |
-| `06CB` | — | No purpose / unused |
-| `06CE` | — | No purpose / unused |
-| `06CF` | — | No purpose / unused |
 | `06D0` | `switchEmergencyServices(bool enable)` |  |
-| `06D1` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `06D2` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `06D5` | `Checkpoint checkpoint = createCheckpoint(int type, float atX, float atY, float atZ, float pointX, float pointY, float pointZ, float radius)` |  |
 | `06D6` | `deleteCheckpoint(Checkpoint checkpoint)` |  |
 | `06D7` | `switchRandomTrains(bool enable)` |  |
@@ -992,26 +847,18 @@
 | `06F1` | `limitTwoPlayerDistance(float distance)` |  |
 | `06F2` | `releaseTwoPlayerDistance()` |  |
 | `06F3` | `setPlayerPlayerTargetting(bool can)` |  |
-| `06F4` | — | No purpose / unused |
 | `06F5` | `float X, float Y, float Z = getScriptFireCoords(int fire)` |  |
-| `06F6` | — | No purpose / unused |
-| `06F7` | — | No purpose / unused |
 | `06F8` | `float X, float Y, float Z, float ZAngle = getNthClosestCarNodeWithHeading(float forX, float forY, float forZ, int direction)` |  |
-| `06F9` | — | No purpose / unused |
 | `06FA` | `setPlayersCanBeInSeparateCars(bool allow)` |  |
-| `06FB` | — | No purpose / unused |
 | `06FC` | `bool result = doesCarHaveStuckCarCheck(Vehicle car)` |  |
 | `06FD` | `setPlaybackSpeed(Vehicle car, float speed)` |  |
-| `06FE` | — | No purpose / unused |
 | `06FF` | `bool result = areAnyCharsNearChar(Ped ped, float range)` |  |
-| `0700` | — | No purpose / unused |
 | `0701` | `skipCutsceneEnd()` |  |
 | `0702` | `int percentage = getPercentageTaggedInArea(float x1, float y1, float x2, float y2)` |  |
 | `0703` | `setTagStatusInArea(float x1, float y1, float x2, float y2, bool value)` |  |
 | `0704` | `carGotoCoordinatesRacing(Vehicle car, float toX, float toY, float toZ)` |  |
 | `0705` | `startPlaybackRecordedCarUsingAi(Vehicle car, int path)` |  |
 | `0706` | `skipInPlaybackRecordedCar(Vehicle car, float path)` |  |
-| `0707` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0708` | `clearCharDecisionMakerEventResponse(int maker, int event)` |  |
 | `0709` | `addCharDecisionMakerEventResponse(int maker, int event, int taskID, float respect, float hate, float like, float dislike, bool inCar, bool onFoot)` |  |
 | `070A` | `taskPickUpObject(Ped ped, Object object, float offsetX, float offsetY, float offsetZ, int boneId1, int boneId2, string performAnimation, int IFPFile, int time)` |  |
@@ -1021,30 +868,19 @@
 | `070E` | `planeAttackPlayer(int hydra, Vehicle car, float radius)` |  |
 | `070F` | `planeFlyInDirection(int plane, float direction, float altitudemin, float altitudemax)` |  |
 | `0710` | `planeFollowEntity(int plane, Ped ped, Vehicle car, float radius)` |  |
-| `0711` | — | No purpose / unused |
-| `0712` | — | No purpose / unused |
 | `0713` | `taskDriveBy(Ped ped, int drivebyActor, Vehicle car, float pX, float pY, float pZ, float radiusX, int radiusY, bool radiusZ, int firingRate)` |  |
 | `0714` | `setCarStayInSlowLane(Vehicle car, bool stay)` |  |
 | `0715` | `takeRemoteControlOfCar(Player player, Vehicle car)` |  |
 | `0716` | `bool result = isClosestObjectOfTypeSmashedOrDamaged(Model object, float atX, float atY, float atZ, float radius, bool smashed, bool damaged)` |  |
 | `0717` | `startSettingUpConversation(Ped ped)` |  |
-| `0718` | — | No purpose / unused |
 | `0719` | `finishSettingUpConversation()` |  |
 | `071A` | `bool result = isConversationAtNode(Ped ped, GxtString gxtString)` |  |
-| `071B` | — | No purpose / unused |
-| `071C` | — | No purpose / unused |
-| `071D` | — | No purpose / unused |
 | `071E` | `int health = getObjectHealth(Object object)` |  |
 | `071F` | `setObjectHealth(Object object, int health)` |  |
-| `0720` | — | No purpose / unused |
-| `0721` | — | No purpose / unused |
-| `0722` | — | No purpose / unused |
 | `0723` | `breakObject(Object object, int intensity)` |  |
 | `0724` | `heliAttackPlayer(Vehicle heli, Player player, float radius)` |  |
-| `0725` | — | No purpose / unused |
 | `0726` | `heliFollowEntity(Vehicle heli, Ped ped, Vehicle car, float radius)` |  |
 | `0727` | `policeHeliChaseEntity(Vehicle heli, Ped ped, Vehicle car, float radius)` |  |
-| `0728` | — | No purpose / unused |
 | `0729` | `taskUseMobilePhone(Ped ped, bool hold)` |  |
 | `072A` | `taskWarpCharIntoCarAsDriver(Ped ped, Vehicle car)` |  |
 | `072B` | `taskWarpCharIntoCarAsPassenger(Ped ped, Vehicle car, int passengerseat)` |  |
@@ -1060,23 +896,16 @@
 | `0735` | `bool result = isPs2KeyboardKeyPressed(int key)` |  |
 | `0736` | `bool result = isPs2KeyboardKeyJustPressed(int key)` |  |
 | `0737` | `bool result = isCharHoldingObject(Ped ped, int liftingObject)` |  |
-| `0738` | — | No purpose / unused |
-| `0739` | — | No purpose / unused |
-| `073A` | — | No purpose / unused |
 | `073B` | `setCarCanGoAgainstTraffic(Vehicle car, bool can)` |  |
 | `073C` | `damageCarDoor(Vehicle car, int door)` |  |
-| `073D` | — | No purpose / unused |
 | `073E` | `Vehicle car = getRandomCarInSphereNoSave(float X, float Y, float Z, float radius, int model)` |  |
 | `073F` | `Ped ped = getRandomCharInSphere(float X, float Y, float Z, float radius, bool pedtypeCivilian, bool gang, bool prostitute)` |  |
-| `0740` | — | No purpose / unused |
 | `0741` | `bool result = hasCharBeenArrested(Ped ped)` |  |
 | `0742` | `setPlaneThrottle(int plane, float throttle)` |  |
 | `0743` | `heliLandAtCoords(Vehicle heli, float X, float Y, float Z, float minaltitude, float maxaltitude)` |  |
-| `0744` | — | No purpose / unused |
 | `0745` | `planeStartsInAir(int hydra)` |  |
 | `0746` | `setRelationship(int acquaintance, int pedtype, int toPedtype)` |  |
 | `0747` | `clearRelationship(int acquaintance, int pedtype, int toPedtype)` |  |
-| `0748` | — | No purpose / unused |
 | `0749` | `clearGroupDecisionMakerEventResponse(int maker, int event)` |  |
 | `074A` | `addGroupDecisionMakerEventResponse(int maker, int event, int taskID, float respect, float hate, float like, float dislike, bool inCar, bool onFoot)` |  |
 | `074B` | `drawSpriteWithRotation(int texture, float x, float y, float scaleX, float scaleY, float angle, int r, int g, int b, int a)` |  |
@@ -1086,11 +915,8 @@
 | `074F` | `bool result = isCharRespondingToEvent(Ped ped, int event)` |  |
 | `0750` | `setObjectVisible(Object object, bool visibility)` |  |
 | `0751` | `taskFleeCharAnyMeans(Ped ped, int fleeFrom, float runDistance, int time, bool changeCourse, int unkTime1, int unkTime2, float awayRadius)` |  |
-| `0752` | — | No purpose / unused |
 | `0754` | `flushPatrolRoute()` |  |
 | `0755` | `extendPatrolRoute(float X, float Y, float Z, string animation, string IFPFile)` |  |
-| `0758` | — | No purpose / unused |
-| `0759` | — | No purpose / unused |
 | `075A` | `bool result = playObjectAnim(Object object, string animation, string IFPFile, float framedelta, bool lockF, bool loop)` |  |
 | `075B` | `setRadarZoom(int zoom)` |  |
 | `075C` | `bool result = doesBlipExist(Marker marker)` |  |
@@ -1101,67 +927,48 @@
 | `0761` | `int price = getPriceOfItem(int item)` |  |
 | `0762` | `taskDead(Ped ped)` |  |
 | `0763` | `setCarAsMissionCar(Vehicle car)` |  |
-| `0764` | — | No purpose / unused |
-| `0765` | — | No purpose / unused |
-| `0766` | — | No purpose / unused |
 | `0767` | `setZonePopulationType(GxtString zone, int popcycle)` |  |
 | `076A` | `setZoneDealerStrength(GxtString zone, int density)` |  |
 | `076B` | `int strength = getZoneDealerStrength(GxtString zone)` |  |
 | `076C` | `setZoneGangStrength(GxtString zone, int gang, int density)` |  |
 | `076D` | `int density = getZoneGangStrength(GxtString zone, int gang)` |  |
-| `076E` | — | No purpose / unused |
 | `076F` | `bool result = isMessageBeingDisplayed()` |  |
 | `0770` | `setCharIsTargetPriority(Ped ped, bool targetPriority)` |  |
 | `0771` | `customPlateDesignForNextCar(Model modelNumplate, int townTexture)` |  |
 | `0772` | `taskGotoCar(Ped ped, Vehicle car, int timeMS, float stopAtDistance)` |  |
-| `0773` | — | No purpose / unused |
-| `0774` | — | No purpose / unused |
-| `0775` | — | No purpose / unused |
 | `0776` | `requestIpl(string group)` |  |
 | `0777` | `removeIpl(string group)` |  |
 | `0778` | `removeIplDiscreetly(string group)` |  |
-| `0779` | — | No purpose / unused |
 | `077A` | `setCharRelationship(Ped ped, int acquaintance, int pedtype)` |  |
 | `077B` | `clearCharRelationship(Ped ped, int acquaintance, int pedtype)` |  |
 | `077C` | `clearAllCharRelationships(Ped ped, int acquaintance)` |  |
 | `077D` | `float pitch = getCarPitch(Vehicle car)` |  |
 | `077E` | `int interior = getActiveInterior()` |  |
-| `077F` | — | No purpose / unused |
 | `0780` | `heliKeepEntityInView(Vehicle heli, Ped ped, Vehicle car, float minaltitude, float maxaltitude)` |  |
 | `0781` | `int model = getWeapontypeModel(int id)` |  |
 | `0782` | `int slot = getWeapontypeSlot(int id)` |  |
 | `0783` | `int info = getShoppingExtraInfo(int item, int flag)` |  |
 | `0784` | `givePlayerClothes(Player player, int texture, int model, int bodypart)` |  |
-| `0785` | — | No purpose / unused |
 | `0786` | `int num = getNumberOfFiresInArea(float x1, float y1, float z1, float x2, float y2, float z2)` |  |
-| `0787` | — | No purpose / unused |
 | `0788` | `attachWinchToHeli(Vehicle heli, bool magnet)` |  |
 | `0789` | `releaseEntityFromWinch(Vehicle heli)` |  |
 | `078A` | `int carriage = getTrainCarriage(Vehicle train, int handle)` |  |
 | `078B` | `Vehicle carHandle, Ped pedHandle, Object objectHandle = grabEntityOnWinch(Vehicle heli)` |  |
 | `078C` | `GxtString name = getNameOfItem(int item)` |  |
-| `078D` | — | No purpose / unused |
-| `078E` | — | No purpose / unused |
 | `078F` | `taskClimb(Ped ped, bool climb)` |  |
 | `0790` | `buyItem(int item)` |  |
-| `0791` | — | No purpose / unused |
 | `0792` | `clearCharTasksImmediately(Ped ped)` |  |
 | `0793` | `storeClothesState()` |  |
 | `0794` | `restoreClothesState()` |  |
-| `0795` | — | No purpose / unused |
 | `0796` | `float length = getRopeHeightForObject(int magnet)` |  |
 | `0797` | `setRopeHeightForObject(int magnet, float length)` |  |
 | `0798` | `Vehicle carHandle, Ped pedHandle, Object objectHandle = grabEntityOnRopeForObject(int magnet)` |  |
 | `0799` | `releaseEntityFromRopeForObject(int magnet)` |  |
-| `079A` | — | No purpose / unused |
-| `079B` | — | No purpose / unused |
-| `079C` | — | No purpose / unused |
 | `079D` | `playerEnteredDockCrane()` |  |
 | `079E` | `playerEnteredBuildingsiteCrane()` |  |
 | `079F` | `playerLeftCrane()` |  |
 | `07A0` | `performSequenceTaskFromProgress(Ped ped, int sequence, int unkProgress1, int unkProgress2)` |  |
 | `07A1` | `setNextDesiredMoveState(int speed)` |  |
-| `07A2` | — | No purpose / unused |
 | `07A3` | `taskGotoCharAiming(Ped ped, int followActor, float minradius, float maxradius)` |  |
 | `07A4` | `int unkProgress1, int unkProgress2 = getSequenceProgressRecursive(Ped ped)` |  |
 | `07A5` | `taskKillCharOnFootTimed(Ped ped, int attackActor, int time)` |  |
@@ -1169,22 +976,13 @@
 | `07A7` | `taskJetpack(Ped ped)` |  |
 | `07A8` | `setArea51SamSite(bool enable)` |  |
 | `07A9` | `bool result, Searchlight searchlight = isCharInAnySearchlight(Ped ped)` |  |
-| `07AA` | — | No purpose / unused |
 | `07AB` | `bool result = isTrailerAttachedToCab(Vehicle trailer, Vehicle car)` |  |
 | `07AC` | `detachTrailerFromCab(Vehicle trailer, Vehicle cab)` |  |
-| `07AD` | — | No purpose / unused |
-| `07AE` | — | No purpose / unused |
 | `07AF` | `int group = getPlayerGroup(Player player)` |  |
 | `07B0` | `GxtString shop = getLoadedShop()` |  |
 | `07B1` | `int int2, int int3, int int4 = getBeatProximity(int track)` |  |
-| `07B2` | — | No purpose / unused |
 | `07B3` | `setGroupDefaultTaskAllocator(int group, int command)` |  |
 | `07B4` | `setPlayerGroupRecruitment(Player player, bool enabled)` |  |
-| `07B5` | — | No purpose / unused |
-| `07B6` | — | No purpose / unused |
-| `07B7` | — | No purpose / unused |
-| `07B8` | — | No purpose / unused |
-| `07BA` | — | No purpose / unused |
 | `07BB` | `activateHeliSpeedCheat(Vehicle heli, int power)` |  |
 | `07BC` | `taskSetCharDecisionMaker(Ped ped, int maker)` |  |
 | `07BD` | `deleteMissionTrain(Vehicle train)` |  |
@@ -1192,55 +990,36 @@
 | `07BF` | `setBlipAlwaysDisplayOnZoomedRadar(Marker marker, bool displayAlways)` |  |
 | `07C0` | `requestCarRecording(int path)` |  |
 | `07C1` | `bool result = hasCarRecordingBeenLoaded(int path)` |  |
-| `07C2` | — | No purpose / unused |
 | `07C3` | `float x, float y, float z, float w = getObjectQuaternion(Object object)` | Replaced by built-in MoonLoader functions in updates |
 | `07C4` | `setObjectQuaternion(Object object, float x, float y, float z, float w)` | Replaced by built-in MoonLoader functions in updates |
 | `07C5` | `float x, float y, float z, float w = getVehicleQuaternion(Vehicle car)` | Replaced by built-in MoonLoader functions in updates |
 | `07C6` | `setVehicleQuaternion(Vehicle car, float x, float y, float z, float w)` | Replaced by built-in MoonLoader functions in updates |
 | `07C7` | `setMissionTrainCoordinates(Vehicle train, float X, float Y, float Z)` |  |
-| `07C8` | — | No purpose / unused |
 | `07C9` | `taskComplexPickupObject(Ped ped, Object object)` |  |
-| `07CA` | — | No purpose / unused |
 | `07CB` | `listenToPlayerGroupCommands(Ped ped, bool listen)` |  |
 | `07CC` | `setPlayerEnterCarButton(Player player, bool can)` |  |
 | `07CD` | `taskCharSlideToCoord(Ped ped, float toX, float toY, float toZ, float angle, float withinRadius)` |  |
-| `07CE` | — | No purpose / unused |
-| `07CF` | — | No purpose / unused |
 | `07D0` | `int weekday = getCurrentDayOfWeek()` |  |
-| `07D1` | — | No purpose / unused |
-| `07D2` | — | No purpose / unused |
 | `07D3` | `registerScriptBrainForCodeUse(int id, GxtString gxtString)` |  |
-| `07D4` | — | No purpose / unused |
 | `07D5` | `applyForceToCar(Vehicle car, float vecX, float vecY, float vecZ, float rotationX, float rotationY, float rotationZ)` |  |
-| `07D6` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `07D7` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `07DA` | `addToCarRotationVelocity(Vehicle car, float vecX, float vecY, float vecZ)` |  |
 | `07DB` | `setCarRotationVelocity(Vehicle car, float vecX, float vecY, float vecZ)` |  |
-| `07DC` | — | No purpose / unused |
 | `07DD` | `setCharShootRate(Ped ped, int rate)` |  |
 | `07DE` | `bool result = isModelInCdimage(Model modelId)` |  |
 | `07DF` | `removeOilPuddlesInArea(float x1, float y1, float x2, float y2)` |  |
 | `07E0` | `setBlipAsFriendly(Marker marker, bool type)` |  |
 | `07E1` | `taskSwimToCoord(Ped ped, float toX, float toY, float toZ)` |  |
-| `07E2` | — | No purpose / unused |
-| `07E3` | — | No purpose / unused |
 | `07E4` | `float x1, float y1, float z1, float x2, float y2, float z2 = getModelDimensions(Model modelId)` |  |
 | `07E5` | `int maker = copyCharDecisionMaker(Ped ped)` |  |
 | `07E6` | `int maker = copyGroupDecisionMaker(int group)` |  |
 | `07E7` | `taskDrivePointRouteAdvanced(Ped ped, Vehicle car, float speed, int flag1, int flag2, int flag3)` |  |
 | `07E8` | `bool result = isRelationshipSet(int acquaintance, int ofActors, int toActors)` |  |
-| `07E9` | — | No purpose / unused |
-| `07EA` | — | No purpose / unused |
-| `07EB` | — | No purpose / unused |
-| `07EC` | — | No purpose / unused |
-| `07ED` | — | No purpose / unused |
 | `07EE` | `setCarAlwaysCreateSkids(Vehicle car, bool enable)` |  |
 | `07EF` | `int city = getCityFromCoords(float X, float Y, float Z)` |  |
 | `07F0` | `bool result = hasObjectOfTypeBeenSmashed(float X, float Y, float Z, float radius, Model modelId)` |  |
 | `07F1` | `bool result = isPlayerPerformingWheelie(Player player)` |  |
 | `07F2` | `bool result = isPlayerPerformingStoppie(Player player)` |  |
 | `07F3` | `setCheckpointCoords(Checkpoint checkpoint, float X, float Y, float Z)` |  |
-| `07F4` | — | No purpose / unused |
 | `07F5` | `controlCarHydraulics(Vehicle car, float f1, float f2, float f3, float f4)` |  |
 | `07F6` | `int numberOfLeaders, int numberOfMembers = getGroupSize(int group)` |  |
 | `07F7` | `setObjectCollisionDamageEffect(Object object, bool destructible)` |  |
@@ -1256,21 +1035,12 @@
 | `0801` | `float fov = getCameraFov()` |  |
 | `0803` | `bool result = doesCarHaveHydraulics(Vehicle car)` |  |
 | `0804` | `taskCharSlideToCoordAndPlayAnim(Ped ped, float toX, float toY, float toZ, float angle, float radius, string animation, int ifp1, float ifp2, bool LA, bool LX, bool LY, bool LF, int LT)` |  |
-| `0805` | — | No purpose / unused |
 | `0806` | `int number = getTotalNumberOfPedsKilledByPlayer(Player player)` |  |
-| `0807` | — | No purpose / unused |
-| `0808` | — | No purpose / unused |
-| `0809` | — | No purpose / unused |
 | `080A` | `float X, float Y, float Z = getLevelDesignCoordsForObject(Object object, int spoot)` |  |
-| `080B` | — | No purpose / unused |
-| `080C` | — | No purpose / unused |
-| `080D` | — | No purpose / unused |
 | `080E` | `int event = getCharHighestPriorityEvent(Ped ped)` |  |
-| `080F` | — | No purpose / unused |
 | `0810` | `float X, float Y, float Z = getParkingNodeInArea(float x1, float y1, float z1, float x2, float y2, float z2)` |  |
 | `0811` | `Vehicle car = getCarCharIsUsing(Ped ped)` |  |
 | `0812` | `taskPlayAnimNonInterruptable(Ped ped, string animation, string IFP, float framedelta, bool loopA, bool lockX, bool lockY, bool lockF, int time)` |  |
-| `0813` | — | No purpose / unused |
 | `0814` | `addStuntJump(float startX, float startY, float startZ, float radiusX, float radiusY, float radiusZ, float goalX, float goalY, float goalZ, float radius2X, float radius2Y, float radius2Z, float cameraX, float cameraY, float cameraZ, int reward)` |  |
 | `0815` | `setObjectCoordinatesAndVelocity(Object object, float X, float Y, float Z)` |  |
 | `0816` | `setCharKindaStayInSamePlace(Ped ped, bool stay)` |  |
@@ -1278,16 +1048,13 @@
 | `0818` | `bool result = isCharInAir(Ped ped)` |  |
 | `0819` | `float height = getCharHeightAboveGround(Ped ped)` |  |
 | `081A` | `setCharWeaponSkill(Ped ped, int skill)` |  |
-| `081B` | — | No purpose / unused |
 | `081C` | `setTextEdge(int size, int r, int g, int b, int a)` |  |
 | `081D` | `setCarEngineBroken(Vehicle car, bool broken)` |  |
 | `081E` | `bool result = isThisModelABoat(Model modelId)` |  |
 | `081F` | `bool result = isThisModelAPlane(Model modelId)` |  |
 | `0820` | `bool result = isThisModelAHeli(Model modelId)` |  |
-| `0821` | — | No purpose / unused |
 | `0822` | `setFirstPersonInCarCameraMode(bool enable)` |  |
 | `0823` | `taskGreetPartner(Ped ped, Ped ped2, float unk1, int unk2)` |  |
-| `0824` | — | No purpose / unused |
 | `0825` | `setHeliBladesFullSpeed(Vehicle heli)` |  |
 | `0826` | `displayHud(bool enable)` |  |
 | `0827` | `connectLods(Object object, int lod)` |  |
@@ -1295,17 +1062,13 @@
 | `0829` | `taskDieNamedAnim(Ped ped, string animation, string ifp1, float ifp2, int time)` |  |
 | `082A` | `setPlayerDuckButton(Player player, bool able)` |  |
 | `0830` | `setPoolTableCoords(float x1, float y1, float z1, float x2, float y2, float z2)` |  |
-| `0831` | — | No purpose / unused |
-| `0832` | — | No purpose / unused |
 | `0833` | `bool result = hasObjectBeenPhotographed(Object object)` |  |
 | `0834` | `doCameraBump(float rotationZ, float rotationY)` |  |
 | `0835` | `int day, int month = getCurrentDate()` |  |
 | `0836` | `setObjectAnimSpeed(Object object, string animation, float speed)` |  |
 | `0837` | `bool result = isObjectPlayingAnim(Object object, string anim)` |  |
-| `0838` | — | No purpose / unused |
 | `0839` | `float progress = getObjectAnimCurrentTime(Object object, string animation)` |  |
 | `083A` | `setObjectAnimCurrentTime(Object object, string animation, float progress)` |  |
-| `083B` | — | No purpose / unused |
 | `083C` | `setCharVelocity(Ped ped, float vecX, float vecY, float vecZ)` |  |
 | `083D` | `float vecX, float vecY, float vecZ = getCharVelocity(Ped ped)` |  |
 | `083E` | `setCharRotation(Ped ped, float vecX, float vecY, float vecZ)` |  |
@@ -1314,56 +1077,28 @@
 | `0841` | `selectWeaponsForVehicle(Vehicle car, bool gun)` |  |
 | `0842` | `int city = getCityPlayerIsIn(Player player)` |  |
 | `0843` | `GxtString name = getNameOfZone(float X, float Y, float Z)` |  |
-| `0844` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0845` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0846` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0847` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0848` | — | No purpose / unused |
-| `0849` | — | No purpose / unused |
-| `084A` | — | No purpose / unused |
-| `084B` | — | No purpose / unused |
-| `084C` | — | No purpose / unused |
 | `084D` | `activateInteriorPeds(bool activate)` |  |
 | `084E` | `setVehicleCanBeTargetted(Vehicle car, bool unk)` |  |
-| `084F` | — | No purpose / unused |
 | `0850` | `taskFollowFootsteps(Ped ped, int followActor)` |  |
 | `0851` | `damageChar(Ped ped, int health, bool affectArmour)` |  |
 | `0852` | `setCarCanBeVisiblyDamaged(Vehicle car, bool can)` |  |
 | `0853` | `setHeliReachedTargetDistance(Vehicle heli, int dist)` |  |
 | `0855` | `float level = getSoundLevelAtCoords(Ped ped, float X, float Y, float Z)` |  |
 | `0856` | `setCharAllowedToDuck(Ped ped, bool enable)` |  |
-| `0857` | — | No purpose / unused |
 | `0858` | `setHeadingForAttachedPlayer(Player player, float toAngle, float rotationSpeed)` |  |
 | `0859` | `taskWalkAlongsideChar(Ped ped, int alongisdeActor)` |  |
 | `085A` | `createEmergencyServicesCar(Model car, float X, float Y, float Z)` |  |
 | `085B` | `taskKindaStayInSamePlace(Ped ped, bool stay)` |  |
-| `085C` | — | No purpose / unused |
-| `085D` | — | No purpose / unused |
 | `085E` | `startPlaybackRecordedCarLooped(Vehicle car, int path)` |  |
-| `085F` | — | No purpose / unused |
 | `0860` | `setCharInterior(Ped ped, int interior)` |  |
 | `0861` | `bool result = isAttachedPlayerHeadingAchieved(Player player)` |  |
-| `0862` | — | No purpose / unused |
-| `0863` | — | No purpose / unused |
 | `0864` | `enableEntryExitPlayerGroupWarping(float X, float Y, float radius, bool access)` |  |
 | `0866` | `Object object = getClosestStealableObject(float X, float Y, float Z, float radius)` |  |
 | `0867` | `bool result = isProceduralInteriorActive(int interior)` |  |
-| `0868` | — | No purpose / unused |
-| `0869` | — | No purpose / unused |
-| `086A` | — | No purpose / unused |
-| `086B` | — | No purpose / unused |
-| `086C` | — | No purpose / unused |
-| `086D` | — | No purpose / unused |
-| `086E` | — | No purpose / unused |
-| `086F` | — | No purpose / unused |
-| `0870` | — | No purpose / unused |
-| `0871` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0872` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0873` | `removeCarRecording(int path)` |  |
 | `0874` | `setZonePopulationRace(GxtString zone, int popcycle)` |  |
 | `0875` | `setObjectOnlyDamagedByPlayer(Object object, bool player)` |  |
 | `0876` | `createBirds(float x1, float y1, float z1, float x2, float y2, float z2, int flag1, int flag2)` |  |
-| `0877` | — | No purpose / unused |
 | `0878` | `setVehicleDirtLevel(Vehicle car, float level)` |  |
 | `0879` | `setGangWarsActive(bool enable)` |  |
 | `087A` | `bool result = isGangWarGoingOn()` |  |
@@ -1372,13 +1107,9 @@
 | `087D` | `setGroupSequence(int group, int Aspack)` |  |
 | `087E` | `setCharDropsWeaponsWhenDead(Ped ped, bool droppable)` |  |
 | `087F` | `setCharNeverLeavesGroup(Ped ped, bool set)` |  |
-| `0880` | — | No purpose / unused |
 | `0881` | `setPlayerFireButton(Player player, bool able)` |  |
-| `0882` | — | No purpose / unused |
 | `0883` | `attachFxSystemToCharBone(Particle particle, Ped ped, int mode)` |  |
 | `0884` | `registerAttractorScriptBrainForCodeUse(int handle, GxtString script)` |  |
-| `0885` | — | No purpose / unused |
-| `0886` | — | No purpose / unused |
 | `0887` | `setHeadingLimitForAttachedChar(Ped ped, int orientation, float limit)` |  |
 | `0888` | `Marker blip = addBlipForDeadChar(Ped ped)` |  |
 | `0889` | `float X, float Y, float Z = getDeadCharCoordinates(Ped ped)` |  |
@@ -1387,25 +1118,15 @@
 | `088C` | `setCarCoordinatesNoOffset(Vehicle car, float X, float Y, float Z)` |  |
 | `088D` | `setUsesCollisionOfClosestObjectOfType(float X, float Y, float Z, float radius, Model modelId, bool collisionDetection)` |  |
 | `088E` | `setTimeOneDayForward()` |  |
-| `088F` | — | No purpose / unused |
 | `0890` | `setTimerBeepCountdownTime(VarId timer, int reach)` |  |
-| `0891` | — | No purpose / unused |
-| `0892` | — | No purpose / unused |
 | `0893` | `attachTrailerToCab(int trailer, int cab)` |  |
-| `0894` | — | No purpose / unused |
-| `0895` | — | No purpose / unused |
-| `0896` | — | No purpose / unused |
 | `0897` | `bool result = isVehicleTouchingObject(Vehicle car, Object object)` |  |
 | `0898` | `enableCraneControls(bool UP, bool DOWN, bool RELEASE)` |  |
-| `0899` | — | No purpose / unused |
-| `089A` | — | No purpose / unused |
 | `089B` | `bool result = isPlayerInPositionForConversation(Ped ped)` |  |
 | `089C` | `enableConversation(Ped ped, bool enable)` |  |
-| `089D` | — | No purpose / unused |
 | `089E` | `Ped ped = getRandomCharInSphereOnlyDrugsBuyers(float X, float Y, float Z, float radius)` |  |
 | `089F` | `int pedtype = getPedType(Ped ped)` |  |
 | `08A0` | `bool result = taskUseClosestMapAttractor(Ped ped, float radius, Model nearModel, float offsetX, float offsetY, float offsetZ, string scriptNamed)` |  |
-| `08A1` | — | No purpose / unused |
 | `08A2` | `planeAttackPlayerUsingDogFight(int hydra, Player player, float radius)` |  |
 | `08A3` | `canTriggerGangWarWhenOnAMission(bool can)` |  |
 | `08A4` | `controlMovableVehiclePart(Vehicle car, float angle)` |  |
@@ -1414,50 +1135,24 @@
 | `08A7` | `bool result = isCarDoorFullyOpen(Vehicle car, int door)` |  |
 | `08A8` | `setAlwaysDraw3dMarkers(bool set)` |  |
 | `08A9` | `streamScript(int script)` |  |
-| `08AA` | — | No purpose / unused |
 | `08AB` | `bool result = hasStreamedScriptLoaded(int script)` |  |
 | `08AC` | `setGangWarsTrainingMission(bool set)` |  |
 | `08AD` | `setCharHasUsedEntryExit(Ped ped, float X, float Y, float radius)` |  |
-| `08AE` | — | No purpose / unused |
 | `08AF` | `setCharMaxHealth(Ped ped, int health)` |  |
-| `08B0` | — | No purpose / unused |
 | `08B1` | `setNightVision(bool enable)` |  |
 | `08B2` | `setInfraredVision(bool enable)` |  |
 | `08B3` | `setZoneForGangWarsTraining(GxtString zone)` |  |
-| `08B4` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08B5` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08B6` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08B7` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08B8` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08B9` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08BA` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08BB` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08BC` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08BD` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08BE` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08BF` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08C0` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08C1` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08C2` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08C3` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08C4` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08C5` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `08C6` | `setCharCanBeKnockedOffBike(Ped ped, bool can)` |  |
 | `08C7` | `setCharCoordinatesDontWarpGang(Ped ped, float X, float Y, float Z)` |  |
 | `08C8` | `addPriceModifier(int item, int price)` |  |
 | `08C9` | `removePriceModifier(int item)` |  |
 | `08CA` | `initZonePopulationSettings()` |  |
 | `08CB` | `explodeCarInCutsceneShakeAndBits(Vehicle car, bool shake, bool effect, bool sound)` |  |
-| `08CC` | — | No purpose / unused |
-| `08CD` | — | No purpose / unused |
-| `08CE` | — | No purpose / unused |
-| `08CF` | — | No purpose / unused |
 | `08D0` | `bool result = isSkipCutsceneButtonPressed()` |  |
 | `08D1` | `bool result, float X, float Y, float Z = getCutsceneOffset()` |  |
 | `08D2` | `setObjectScale(Object object, float scale)` |  |
 | `08D3` | `int popcycle = getCurrentPopulationZoneType()` |  |
 | `08D4` | `int menu = createMenu(GxtString title, float posX, float posY, float width, int columns, bool interactive, bool background, int alignment)` |  |
-| `08D5` | — | No purpose / unused |
 | `08D6` | `setMenuColumnOrientation(int menu, int column, int alignment)` |  |
 | `08D7` | `int item = getMenuItemSelected(int menu)` |  |
 | `08D8` | `int item = getMenuItemAccepted(int menu)` |  |
@@ -1493,81 +1188,59 @@
 | `08F6` | `makePlayerGangReappear()` |  |
 | `08F7` | `int textureCRC, int modelCRC = getClothesItem(Player player, int bodypart)` |  |
 | `08F8` | `showUpdateStats(bool display)` |  |
-| `08F9` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `08FA` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `08FB` | `setCoordBlipAppearance(Checkpoint checkpoint, int type)` |  |
-| `08FC` | — | No purpose / unused |
 | `08FD` | `setHeathazeEffect(bool enable)` |  |
 | `08FE` | `bool result = isHelpMessageBeingDisplayed()` |  |
 | `08FF` | `bool result = hasObjectBeenDamagedByWeapon(Object object, int type)` |  |
 | `0900` | `clearObjectLastWeaponDamage(Object object)` |  |
 | `0901` | `setPlayerJumpButton(Player player, bool enable)` |  |
-| `0902` | — | No purpose / unused |
-| `0903` | — | No purpose / unused |
 | `0904` | `int r, int g, int b, int a = getHudColour(int interface)` |  |
 | `0905` | `lockDoor(int door, bool lock)` |  |
 | `0906` | `setObjectMass(Object object, float mass)` |  |
 | `0907` | `float mass = getObjectMass(int int)` |  |
 | `0908` | `setObjectTurnMass(Object object, float turnMass)` |  |
 | `0909` | `float turnMass = getObjectTurnMass(Object object)` |  |
-| `090A` | — | No purpose / unused |
-| `090B` | — | No purpose / unused |
 | `090C` | `setSpecificZoneToTriggerGangWar(GxtString zone)` |  |
 | `090D` | `clearSpecificZonesToTriggerGangWar()` |  |
 | `090E` | `setActiveMenuItem(int panel, int activeRow)` |  |
 | `090F` | `markStreamedScriptAsNoLongerNeeded(int externalScript)` |  |
 | `0910` | `removeStreamedScript(int externalScript)` |  |
-| `0911` | — | No purpose / unused |
 | `0912` | `setMessageFormatting(bool priority, int leftmargin, int maxwidth)` |  |
 | `0913` | `startNewStreamedScript(int externalScript, table args)` |  |
-| `0914` | — | No purpose / unused |
 | `0915` | `setWeatherToAppropriateTypeNow()` |  |
 | `0916` | `winchCanPickObjectUp(Object object, bool enable)` |  |
 | `0917` | `switchAudioZone(GxtString zone, bool enableSound)` |  |
 | `0918` | `setCarEngineOn(Vehicle car, bool on)` |  |
 | `0919` | `setCarLightsOn(Vehicle car, bool lights)` |  |
-| `091A` | — | No purpose / unused |
-| `091B` | — | No purpose / unused |
 | `091C` | `Ped ped = getUserOfClosestMapAttractor(float sphereX, float sphereY, float sphereZ, float radius, Model modelId, string externalScriptNamed)` |  |
 | `091D` | `switchRoadsBackToOriginal(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
 | `091E` | `switchPedRoadsBackToOriginal(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
 | `091F` | `int landingGearStatus = getPlaneUndercarriagePosition(int plane)` |  |
 | `0920` | `cameraSetVectorTrack(float pointX, float pointY, float pointZ, float transverseX, float transverseY, float transverseZ, int time, bool smooth)` |  |
-| `0921` | — | No purpose / unused |
 | `0922` | `cameraSetLerpFov(float from, float to, int timelimit, bool smoothTransition)` |  |
 | `0923` | `switchAmbientPlanes(bool enable)` |  |
 | `0924` | `setDarknessEffect(bool enable, int value)` |  |
 | `0925` | `cameraResetNewScriptables()` |  |
 | `0926` | `int value = getNumberOfInstancesOfStreamedScript(int externalScript)` |  |
-| `0927` | — | No purpose / unused |
 | `0928` | `allocateStreamedScriptToRandomPed(int externalScript, Model actorModel, int priority)` |  |
 | `0929` | `allocateStreamedScriptToObject(int externalScript, Model objectModel, int priority, float radius, int type)` |  |
-| `092A` | — | No purpose / unused |
 | `092B` | `int handle = getGroupMember(int group, int member)` |  |
-| `092C` | — | No purpose / unused |
-| `092D` | — | No purpose / unused |
 | `092E` | `float height = getWaterHeightAtCoords(float atX, float atY, bool ignoreWaves)` |  |
 | `092F` | `cameraPersistTrack(bool lock)` |  |
 | `0930` | `cameraPersistPos(bool lock)` |  |
 | `0931` | `cameraPersistFov(bool lock)` |  |
-| `0932` | — | No purpose / unused |
 | `0933` | `bool result = cameraIsVectorMoveRunning()` |  |
 | `0934` | `bool result = cameraIsVectorTrackRunning()` |  |
-| `0935` | — | No purpose / unused |
 | `0936` | `cameraSetVectorMove(float cameraX, float cameraY, float cameraZ, float positionX, float positionY, float positionZ, int time, bool smoothTransition)` |  |
 | `0937` | `drawWindow(float cornerAX, float cornerAY, float cornerBX, float cornerBY, GxtString gxtString, int style)` |  |
-| `0938` | — | No purpose / unused |
 | `0939` | `attachCarToObject(Vehicle car, Object object, float offsetX, float offsetY, float offsetZ, float rotationX, float rotationY, float rotationZ)` |  |
 | `093A` | `setGarageResprayFree(GxtString garage, bool free)` |  |
 | `093B` | `setCharBulletproofVest(Ped ped, bool enable)` |  |
-| `093C` | — | No purpose / unused |
 | `093D` | `setCinemaCamera(bool lock)` |  |
 | `093E` | `setCharFireDamageMultiplier(Ped ped, float multiplier)` |  |
-| `093F` | — | No purpose / unused |
 | `0940` | `setGroupFollowStatus(int group, bool status)` |  |
 | `0941` | `setSearchlightClipIfColliding(Searchlight searchlight, bool flag)` |  |
 | `0942` | `bool result = hasPlayerBoughtItem(int item)` |  |
-| `0943` | — | No purpose / unused |
 | `0944` | `setCameraInFrontOfChar(Ped ped)` |  |
 | `0945` | `int maxArmour = getPlayerMaxArmour(Player player)` |  |
 | `0946` | `setCharUsesUpperbodyDamageAnimsOnly(Ped ped, bool uninterupted)` |  |
@@ -1598,8 +1271,6 @@
 | `095F` | `float angle = getDoorAngleRatio(Vehicle car, int door)` |  |
 | `0960` | `setPlayerDisplayVitalStatsButton(Player player, bool display)` |  |
 | `0961` | `setCharKeepTask(Ped ped, bool keepTasks)` |  |
-| `0962` | — | No purpose / unused |
-| `0963` | — | No purpose / unused |
 | `0964` | `int id = createMenuGrid(GxtString gxtString, int positionX, int positionY, float width, int columns, bool interactive, bool background, int alignment)` |  |
 | `0965` | `bool result = isCharSwimming(Ped ped)` |  |
 | `0966` | `int status = getCharSwimState(Ped ped)` |  |
@@ -1621,13 +1292,10 @@
 | `0976` | `killFxSystemNow(Particle particle)` |  |
 | `0977` | `bool result = isObjectWithinBrainActivationRange(Player player)` |  |
 | `0978` | `int to = copySharedCharDecisionMaker(int from)` |  |
-| `0979` | — | No purpose / unused |
 | `097A` | `reportMissionAudioEventAtPosition(float atX, float atY, float atZ, int event)` |  |
 | `097B` | `reportMissionAudioEventAtObject(int at, int event)` |  |
 | `097C` | `attachMissionAudioToObject(int id, Object object)` |  |
 | `097D` | `int colours = getNumCarColours(Vehicle car)` |  |
-| `097E` | — | No purpose / unused |
-| `097F` | — | No purpose / unused |
 | `0980` | `extinguishFireAtPoint(float atX, float atY, float atZ, float radius)` |  |
 | `0981` | `bool result = hasTrainDerailed(Vehicle train)` |  |
 | `0982` | `setCharForceDieInCar(Ped ped, bool stayInCarWhenDead)` |  |
@@ -1639,21 +1307,15 @@
 | `0988` | `int paintjob = getCurrentVehiclePaintjob(Vehicle car)` |  |
 | `0989` | `setHelpMessageBoxSize(int width)` |  |
 | `098A` | `setGunshotSenseRangeForRiot2(float range)` |  |
-| `098B` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `098C` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `098D` | `float angle = getCarMovingComponentOffset(Vehicle car)` |  |
 | `098E` | `setNamedEntryExitFlag(GxtString interior, int bitmask, bool flag)` |  |
-| `098F` | — | No purpose / unused |
-| `0990` | — | No purpose / unused |
 | `0991` | `pauseCurrentBeatTrack(bool paused)` |  |
 | `0992` | `setPlayerWeaponsScrollable(Player player, bool scrollable)` |  |
-| `0993` | — | No purpose / unused |
 | `0994` | `markRoadNodeAsDontWander(float atX, float atY, float atZ)` |  |
 | `0995` | `unmarkAllRoadNodesAsDontWander()` |  |
 | `0996` | `setCheckpointHeading(Checkpoint checkpoint, float angle)` |  |
 | `0997` | `setMissionRespectTotal(int respect)` |  |
 | `0998` | `awardPlayerMissionRespect(int respect)` |  |
-| `0999` | — | No purpose / unused |
 | `099A` | `setCarCollision(Vehicle car, bool collision)` |  |
 | `099B` | `changePlaybackToUseAi(Vehicle car)` |  |
 | `099C` | `cameraSetShakeSimulationSimple(int type, float timelimit, float intensity)` |  |
@@ -1665,7 +1327,6 @@
 | `09A2` | `removeObjectElegantly(Object object)` |  |
 | `09A3` | `drawCrosshair(bool draw)` |  |
 | `09A4` | `setUpConversationNodeWithSpeech(GxtString question, GxtString answerY, GxtString answerN, int questionWav, int answerYWav, int answerNWav)` |  |
-| `09A5` | — | No purpose / unused |
 | `09A6` | `showBlipsOnAllLevels(bool enable)` |  |
 | `09A7` | `setCharDruggedUp(Ped ped, bool druggedUp)` |  |
 | `09A8` | `bool result = isCharHeadMissing(Ped ped)` |  |
@@ -1677,7 +1338,6 @@
 | `09AE` | `bool result = isCharInAnyTrain(Ped ped)` |  |
 | `09AF` | `setUpSkipAfterMission(float posX, float posY, float posZ, float angle)` |  |
 | `09B0` | `setVehicleIsConsideredByPlayer(Vehicle car, bool accessible)` |  |
-| `09B1` | — | No purpose / unused |
 | `09B2` | `Model modelId, int class = getRandomCarModelInMemory(bool unk)` |  |
 | `09B3` | `int doorStatus = getCarDoorLockStatus(Vehicle car)` |  |
 | `09B4` | `setClosestEntryExitFlag(float atX, float atY, float radius, int bitmask, bool flag)` |  |
@@ -1698,7 +1358,6 @@
 | `09C3` | `bool result = isCopVehicleInArea3dNoSave(float cornerAX, float cornerAY, float cornerAZ, float cornerBX, float cornerBY, float cornerBZ)` |  |
 | `09C4` | `setPetrolTankWeakpoint(Vehicle car, bool enabled)` |  |
 | `09C5` | `bool result = isCharUsingMapAttractor(Ped ped)` |  |
-| `09C6` | — | No purpose / unused |
 | `09C7` | `setPlayerModel(Player player, Model modelId)` |  |
 | `09C8` | `bool result = areSubtitlesSwitchedOn()` |  |
 | `09C9` | `removeCharFromCarMaintainPosition(Ped ped, Vehicle car)` |  |
@@ -1709,16 +1368,13 @@
 | `09D0` | `bool result = isVehicleOnAllWheels(Vehicle car)` |  |
 | `09D1` | `bool result = doesPickupExist(Pickup pickup)` |  |
 | `09D2` | `enableAmbientCrime(bool enable)` |  |
-| `09D3` | — | No purpose / unused |
 | `09D4` | `clearWantedLevelInGarage()` |  |
 | `09D5` | `int unk = setCharSayContextImportant(Ped ped, int soundslot, bool flags1, bool flags2, bool flags3)` |  |
 | `09D6` | `setCharSayScript(Ped ped, int sound, bool flags1, bool flags2, bool flags3)` |  |
 | `09D7` | `forceInteriorLightingForPlayer(Player player, bool force)` |  |
-| `09D8` | — | No purpose / unused |
 | `09D9` | `useDetonator()` |  |
 | `09DA` | `bool result = isMoneyPickupAtCoords(float atX, float atY, float atZ)` |  |
 | `09DB` | `setMenuColumnWidth(int panel, int column, int width)` |  |
-| `09DC` | — | No purpose / unused |
 | `09DD` | `makeRoomInPlayerGangForMissionPeds(int group)` |  |
 | `09DE` | `bool result = isCharGettingInToACar(Ped ped)` |  |
 | `09E0` | `setUpSkipForSpecificVehicle(float posX, float posY, float posZ, float angle, Vehicle car)` |  |
@@ -1731,7 +1387,6 @@
 | `09E7` | `bool result = isPlayerControlOn(Player player)` |  |
 | `09E8` | `int interior = getCharActiveInterior(Ped ped)` |  |
 | `09E9` | `giveNonPlayerCarNitro(Vehicle car)` |  |
-| `09EA` | — | No purpose / unused |
 | `09EB` | `playerTakeOffGoggles(Player player, bool useAnim)` |  |
 | `09EC` | `allowFixedCameraCollision(bool allow)` |  |
 | `09ED` | `bool result = hasCharSpottedCharInFront(Ped ped, Ped ped2)` |  |
@@ -1740,25 +1395,20 @@
 | `09F0` | `resetVehicleCameraTweak()` |  |
 | `09F1` | `reportMissionAudioEventAtChar(Ped ped, int event)` |  |
 | `09F2` | `bool result = doesDecisionMakerExist(int maker)` |  |
-| `09F3` | — | No purpose / unused |
 | `09F4` | `ignoreHeightDifferenceFollowingNodes(Ped ped, bool ignore)` |  |
 | `09F5` | `shutAllCharsUp(bool enable)` |  |
 | `09F6` | `setCharGetOutUpsideDownCar(Ped ped, bool canGetOut)` |  |
 | `09F7` | `reportMissionAudioEventAtCar(Vehicle car, int event)` |  |
 | `09F8` | `doWeaponStuffAtStartOf2pGame()` |  |
-| `09F9` | — | No purpose / unused |
 | `09FA` | `bool result = hasGameJustReturnedFromFrontend()` |  |
 | `09FB` | `int language = getCurrentLanguage()` |  |
 | `09FC` | `bool result = isObjectIntersectingWorld(Object object)` |  |
 | `09FD` | `int width = getStringWidth(GxtString gxtString)` |  |
 | `09FE` | `resetVehicleHydraulics(Vehicle car)` |  |
 | `09FF` | `setRespawnPointForDurationOfMission(float posX, float posY, float posZ)` |  |
-| `0A00` | — | No purpose / unused |
 | `0A01` | `bool result = isThisModelACar(Model modelId)` |  |
 | `0A02` | `switchOnGroundSearchlight(Searchlight searchlight, bool lightsThroughObstacles)` |  |
 | `0A03` | `bool result = isGangWarFightingGoingOn()` |  |
-| `0A04` | — | No purpose / unused |
-| `0A05` | — | No purpose / unused |
 | `0A06` | `bool result = isNextStationAllowed(Vehicle train)` |  |
 | `0A07` | `skipToNextAllowedStation(Vehicle train)` |  |
 | `0A08` | `int width = getStringWidthWithNumber(GxtString gxtString, int number)` |  |
@@ -1766,7 +1416,6 @@
 | `0A0A` | `enableDisabledAttractorsOnObject(Object object, bool enable)` |  |
 | `0A0B` | `loadSceneInDirection(float coordX, float coordY, float coordZ, float angle)` |  |
 | `0A0C` | `bool result = isPlayerUsingJetpack(Player player)` |  |
-| `0A0D` | — | No purpose / unused |
 | `0A0E` | `clearThisPrintBigNow(int style)` |  |
 | `0A0F` | `bool result = hasLanguageChanged()` |  |
 | `0A10` | `incrementIntStatNoMessage(int stat, int value)` |  |
@@ -1805,11 +1454,9 @@
 | `0A31` | `setPlayerGroupToFollowNever(Player player, bool neverFollow)` |  |
 | `0A32` | `bool result = isCharAttachedToAnyCar(Ped ped)` |  |
 | `0A33` | `Ped ped = storeCarCharIsAttachedToNoSave(Vehicle car)` |  |
-| `0A34` | — | No purpose / unused |
 | `0A35` | `setUpSkipForVehicleFinishedByScript(float posX, float posY, float posZ, float angle, Vehicle car)` |  |
 | `0A36` | `bool result = isSkipWaitingForScriptToFadeIn()` |  |
 | `0A37` | `forceAllVehicleLightsOff(bool off)` |  |
-| `0A38` | — | No purpose / unused |
 | `0A39` | `int mode = getPlayerInCarCameraMode()` |  |
 | `0A3A` | `bool result = isLastBuildingModelShotByPlayer(Player player, Model modelId)` |  |
 | `0A3B` | `clearLastBuildingModelShotByPlayer(Player player)` |  |
@@ -1819,29 +1466,19 @@
 | `0A3F` | `setScriptCoopGame(bool enable)` |  |
 | `0A40` | `Marker marker = createUser3dMarker(float atX, float atY, float atZ, int color)` |  |
 | `0A41` | `removeUser3dMarker(Marker marker)` |  |
-| `0A42` | — | No purpose / unused |
 | `0A43` | `getRidOfPlayerProstitute()` |  |
 | `0A44` | `displayNonMinigameHelpMessages(bool display)` |  |
 | `0A45` | `setRailtrackResistanceMult(float tracksFriction)` |  |
 | `0A46` | `switchObjectBrains(int externalScript, bool canBeStreamedIn)` |  |
 | `0A47` | `finishSettingUpConversationNoSubtitles()` |  |
 | `0A48` | `allowPauseInWidescreen(bool enable)` |  |
-| `0A49` | — | No purpose / unused |
 | `0A4A` | `float x, float y = getPcMouseMovement()` |  |
 | `0A4B` | `bool result = isPcUsingJoypad()` |  |
 | `0A4C` | `bool result = isMouseUsingVerticalInversion()` |  |
-| `0A4D` | — | No purpose / unused |
-| `0A4E` | — | No purpose / unused |
 | `0A8C` | `writeMemory(uint address, uint size, int value, bool virtualProtect)` | Replaced by built-in MoonLoader functions in updates |
 | `0A8D` | `int value = readMemory(uint address, uint size, bool virtualProtect)` | Replaced by built-in MoonLoader functions in updates |
-| `0A8E` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0A8F` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0A90` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0A91` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0A92` | `bool result = startNewCustomScript(zstring filepath, table args)` |  |
-| `0A93` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0A94` | `launchCustomMission(zstring filepath, table args)` |  |
-| `0A95` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0A96` | `uint ptr = getCharPointer(Ped ped)` | Replaced by built-in MoonLoader functions in updates |
 | `0A97` | `uint ptr = getCarPointer(Vehicle car)` | Replaced by built-in MoonLoader functions in updates |
 | `0A98` | `uint struct = getObjectPointer(Object object)` | Replaced by built-in MoonLoader functions in updates |
@@ -1850,9 +1487,6 @@
 | `0A9C` | `file:seek("end")` | Not included; use standard Lua / MoonLoader equivalents |
 | `0A9D` | `file:read` | Not included; use standard Lua / MoonLoader equivalents |
 | `0A9E` | `file:write` | Not included; use standard Lua / MoonLoader equivalents |
-| `0A9F` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0AA0` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0AA1` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0AA2` | `bool result, uint handle = loadDynamicLibrary(string library)` | Replaced by built-in MoonLoader functions in updates |
 | `0AA3` | `freeDynamicLibrary(uint handle)` | Replaced by built-in MoonLoader functions in updates |
 | `0AA4` | `bool result, uint proc = getDynamicLibraryProcedure(string proc, uint handle)` | Replaced by built-in MoonLoader functions in updates |
@@ -1869,8 +1503,6 @@
 | `0AAF` | `double length = getAudioStreamLength(AudioStream handle)` | Replaced by built-in MoonLoader functions in updates |
 | `0AB0` | `isKeyDown` | Not included; use standard Lua / MoonLoader equivalents |
 | `0AB0` | `bool state = isKeyDown(int keyId)` | Replaced by built-in MoonLoader functions in updates |
-| `0AB1` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0AB2` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0AB3` | `setCleoSharedVar(int var, int value)` |  |
 | `0AB4` | `int value = getCleoSharedVar(int var)` |  |
 | `0AB5` | `Vehicle car, Ped ped = storeClosestEntities(Ped ped)` | Replaced by built-in MoonLoader functions in updates |
@@ -1878,7 +1510,6 @@
 | `0AB7` | `int gears = getCarNumberOfGears(Vehicle car)` | Replaced by built-in MoonLoader functions in updates |
 | `0AB8` | `int gear = getCarCurrentGear(Vehicle car)` | Replaced by built-in MoonLoader functions in updates |
 | `0AB9` | `int state = getAudioStreamState(AudioStream handle)` | Replaced by built-in MoonLoader functions in updates |
-| `0ABA` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0ABB` | `float volume = getAudioStreamVolume(AudioStream audio)` | Replaced by built-in MoonLoader functions in updates |
 | `0ABC` | `setAudioStreamVolume(AudioStream audio, float volume)` | Replaced by built-in MoonLoader functions in updates |
 | `0ABD` | `bool state = isCarSirenOn(Vehicle car)` | Replaced by built-in MoonLoader functions in updates |
@@ -1890,18 +1521,12 @@
 | `0AC3` | `setPlay3dAudioStreamAtObject(AudioStream audio, Object object)` | Replaced by built-in MoonLoader functions in updates |
 | `0AC4` | `setPlay3dAudioStreamAtChar(AudioStream audio, Ped ped)` | Replaced by built-in MoonLoader functions in updates |
 | `0AC5` | `setPlay3dAudioStreamAtCar(AudioStream audio, Vehicle car)` | Replaced by built-in MoonLoader functions in updates |
-| `0AC6` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0AC7` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0AC8` | `uint memory = allocateMemory(uint size)` | Replaced by built-in MoonLoader functions in updates |
 | `0AC9` | `freeMemory(uint memory)` | Replaced by built-in MoonLoader functions in updates |
 | `0ACA` | `printHelpString(string text)` | Replaced by built-in MoonLoader functions in updates |
 | `0ACB` | `printStyledString(string text, int time, int style)` | Replaced by built-in MoonLoader functions in updates |
 | `0ACC` | `printString(string text, int time)` | Replaced by built-in MoonLoader functions in updates |
 | `0ACD` | `printStringNow(string text, int time)` | Replaced by built-in MoonLoader functions in updates |
-| `0ACE` | — | Use Lua string.format |
-| `0ACF` | — | Use Lua string.format |
-| `0AD0` | — | Use Lua string.format |
-| `0AD1` | — | Use Lua string.format |
 | `0AD2` | `bool result, Ped ped = getCharPlayerIsTargeting(Player player)` | Replaced by built-in MoonLoader functions in updates |
 | `0AD3` | `string.format` | Not included; use standard Lua / MoonLoader equivalents |
 | `0AD4` | `string.match` | Not included; use standard Lua / MoonLoader equivalents |
@@ -1909,8 +1534,6 @@
 | `0AD6` | `file:read(0)` | Not included; use standard Lua / MoonLoader equivalents |
 | `0AD7` | `file:read` | Not included; use standard Lua / MoonLoader equivalents |
 | `0AD8` | `file:write` | Not included; use standard Lua / MoonLoader equivalents |
-| `0AD9` | — | Use Lua string.format |
-| `0ADA` | — | Implemented natively in Lua |
 | `0ADB` | `GxtString name = getNameOfVehicleModel(Model modelId)` | Replaced by built-in MoonLoader functions in updates |
 | `0ADC` | `bool result = testCheat(string text)` | Replaced by built-in MoonLoader functions in updates |
 | `0ADD` | `bool result = spawnVehicleByCheating(Model modelId)` | Replaced by built-in MoonLoader functions in updates |
@@ -1935,12 +1558,6 @@
 | `0AED` | `string.format` | Not included; use standard Lua / MoonLoader equivalents |
 | `0AEE` | `math.exp` | Not included; use standard Lua / MoonLoader equivalents |
 | `0AEF` | `math.log` | Not included; use standard Lua / MoonLoader equivalents |
-| `0AF0` | — | Replaced by inicfg module (v.018-alpha) |
-| `0AF1` | — | Replaced by inicfg module (v.018-alpha) |
-| `0AF2` | — | Replaced by inicfg module (v.018-alpha) |
-| `0AF3` | — | Replaced by inicfg module (v.018-alpha) |
-| `0AF4` | — | Replaced by inicfg module (v.018-alpha) |
-| `0AF5` | — | Replaced by inicfg module (v.018-alpha) |
 | `0AF6` | `sampSpawnPlayer()` |  |
 | `0AF7` | `uint handle = sampGetBase()` |  |
 | `0AF8` | `sampAddChatMessage(zstring text, uint color)` |  |
@@ -1953,10 +1570,6 @@
 | `0AFF` | `bool result, Vehicle car = sampGetCarHandleBySampVehicleId(int id)` |  |
 | `0B00` | `os.remove` | Not included; use standard Lua / MoonLoader equivalents |
 | `0B01` | `os.remove` | может удалять только пустые директории; Not included; use standard Lua / MoonLoader equivalents |
-| `0B02` | — | Use lfs (LuaFileSystem) module |
-| `0B03` | — | Use lfs (LuaFileSystem) module |
-| `0B04` | — | Use lfs (LuaFileSystem) module |
-| `0B05` | — | Use lfs (LuaFileSystem) module |
 | `0B10` | `bit.band` | Not included; use standard Lua / MoonLoader equivalents |
 | `0B11` | `bit.bor` | Not included; use standard Lua / MoonLoader equivalents |
 | `0B12` | `bit.bxor` | Not included; use standard Lua / MoonLoader equivalents |
@@ -1977,15 +1590,12 @@
 | `0B2A` | `int ping = sampGetPlayerPing(int id)` |  |
 | `0B2B` | `bool result, int id = sampGetPlayerIdByCharHandle(Ped ped)` |  |
 | `0B2C` | `bool result, int id = sampGetVehicleIdByCarHandle(Vehicle car)` |  |
-| `0B2D` | — | Deprecated |
-| `0B2E` | — | Deprecated |
 | `0B2F` | `bool result, float posX, float posY, float posZ = sampGetStreamedOutPlayerPos(int id)` |  |
 | `0B30` | `sampSendEnterVehicle(int id, bool passenger)` |  |
 | `0B31` | `sampSendExitVehicle(int id)` |  |
 | `0B32` | `sampSendSpawn()` |  |
 | `0B33` | `sampSendDamageVehicle(Vehicle car, int panel, int doors, int lights, int tires)` |  |
 | `0B34` | `bool result = sampRegisterChatCommand(zstring cmd, function func)` |  |
-| `0B35` | — | Passed automatically to event handler arguments |
 | `0B36` | `zstring name = sampGetPlayerNickname(int id)` |  |
 | `0B37` | `uint color = sampGetPlayerColor(int id)` |  |
 | `0B38` | `sampConnectToServer(zstring ip, uint port)` |  |
@@ -2006,7 +1616,6 @@
 | `0B40` | `raknetBitStreamWriteString(Bitstream bs, string str)` |  |
 | `0B41` | `raknetSendRpcEx(int rpc, Bitstream bs, int priority, int reliability, int channel, bool timestamp)` |  |
 | `0B42` | `raknetSendBitStreamEx(Bitstream bs, int priority, int reliability, int channel)` |  |
-| `0B43` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0B44` | `int textlabel = sampCreate3dText(zstring text, uint color, float posX, float posY, float posZ, float distance, bool ignoreWalls, int playerId, int vehicleId)` |  |
 | `0B45` | `sampDestroy3dText(int textlabel)` |  |
 | `0B46` | `bool result = sampIs3dTextDefined(int 3dText)` |  |
@@ -2041,8 +1650,6 @@
 | `0B63` | `bool result = sampUnregisterChatCommand(zstring cmd)` |  |
 | `0B64` | `bool result = sampIsPlayerNpc(int id)` |  |
 | `0B65` | `int score = sampGetPlayerScore(int id)` |  |
-| `0B66` | — | Implemented easily in pure Lua |
-| `0B67` | — | Implemented easily in pure Lua |
 | `0B68` | `renderDrawLine(float pos1X, float pos1Y, float pos2X, float pos2Y, float width, uint color)` | Replaced by built-in MoonLoader functions in updates |
 | `0B69` | `renderDrawBox(float posX, float posY, float sizeX, float sizeY, uint color)` | Replaced by built-in MoonLoader functions in updates |
 | `0B6A` | `renderDrawBoxWithBorder(float posX, float posY, float sizeX, float sizeY, uint color, float bsize, uint bcolor)` | Replaced by built-in MoonLoader functions in updates |
@@ -2163,13 +1770,6 @@
 | `0BDD` | `sampSetChatDisplayMode(int mode)` |  |
 | `0BDE` | `pauseScmThread(uint thread)` |  |
 | `0BDF` | `resumeScmThread(uint thread)` |  |
-| `0BE0` | — | Built into RakNet events (onReceivePacket/Rpc, onSendPacket/Rpc) |
-| `0BE1` | — | Built into RakNet events (onReceivePacket/Rpc, onSendPacket/Rpc) |
-| `0BE2` | — | Built into RakNet events (onReceivePacket/Rpc, onSendPacket/Rpc) |
-| `0BE3` | — | Built into RakNet events (onReceivePacket/Rpc, onSendPacket/Rpc) |
-| `0BE4` | — | Built into RakNet events (onReceivePacket/Rpc, onSendPacket/Rpc) |
-| `0BE5` | — | Passed automatically to event handler arguments |
-| `0BE6` | — | Built into RakNet events (onReceivePacket/Rpc, onSendPacket/Rpc) |
 | `0BE7` | `bool value = raknetBitStreamReadBool(Bitstream bs)` |  |
 | `0BE7` | `float value = raknetBitStreamReadFloat(Bitstream bs)` |  |
 | `0BE7` | `int value = raknetBitStreamReadInt16(Bitstream bs)` |  |
@@ -2194,8 +1794,6 @@
 | `0BF7` | `raknetEmulPacketReceiveBitStream(int packet, Bitstream bs)` |  |
 | `0BF8` | `zstring name = raknetGetRpcName(int rpc)` |  |
 | `0BF9` | `zstring name = raknetGetPacketName(int packet)` |  |
-| `0BFA` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
-| `0BFB` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0BFC` | `bool result = setSampfuncsGlobalVar(zstring var, int value)` |  |
 | `0BFD` | `bool result, int value = getSampfuncsGlobalVar(zstring var)` |  |
 | `0BFE` | `os.clock/localClock` | Not included; use standard Lua / MoonLoader equivalents |
@@ -2214,56 +1812,24 @@
 | `0C0B` | `math.floor` | Not included; use standard Lua / MoonLoader equivalents |
 | `0C0C` | `int value = getStructElement(uint struct, int offset, uint size, [bool unprotect=false])` | Replaced by built-in MoonLoader functions in updates |
 | `0C0D` | `setStructElement(uint struct, int offset, uint size, int value, [bool unprotect=false])` | Replaced by built-in MoonLoader functions in updates |
-| `0C0E` | — | Implement via LuaJIT FFI |
-| `0C0F` | — | Implement via LuaJIT FFI |
-| `0C10` | — | Replaced by memory module (v.018-alpha) |
 | `0C10` | `memory.copy(uint destAddress, uint srcAddress, uint size, [bool unprotect=false])` | Replaced by built-in MoonLoader functions in updates |
-| `0C11` | — | Replaced by memory module (v.018-alpha) |
 | `0C11` | `memory.fill(uint address, int value, uint size, [bool unprotect=false])` | Replaced by built-in MoonLoader functions in updates |
-| `0C12` | — | Replaced by memory module (v.018-alpha) |
 | `0C12` | `bool result = memory.compare(uint address1, uint address2, uint size, [bool unprotect=false])` | Replaced by built-in MoonLoader functions in updates |
-| `0C13` | — | Implemented via built-in Lua features |
-| `0C14` | — | Implemented via built-in Lua features |
-| `0C15` | — | Implemented via built-in Lua features |
 | `0C16` | `string.gmatch` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C17` | — | Implemented via built-in Lua features |
 | `0C18` | `string.find` | Not included; use standard Lua / MoonLoader equivalents |
 | `0C19` | `string.find` | Not included; use standard Lua / MoonLoader equivalents |
 | `0C1A` | `tonumber` | Not included; use standard Lua / MoonLoader equivalents |
 | `0C1B` | `tonumber` | Not included; use standard Lua / MoonLoader equivalents |
 | `0C1C` | `tostring/string.format` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C1D` | — | Implement via LuaJIT FFI |
-| `0C1E` | — | Implement via LuaJIT FFI |
-| `0C1F` | — | Implement via LuaJIT FFI |
-| `0C20` | — | Implement via LuaJIT FFI |
-| `0C21` | — | Implemented natively in Lua |
-| `0C22` | — | Replaced by memory module (v.018-alpha) |
 | `0C22` | `string hexstr = memory.tohex(uint address, uint size, [bool unprotect=false])` | Replaced by built-in MoonLoader functions in updates |
-| `0C23` | — | Replaced by memory module (v.018-alpha) |
 | `0C23` | `bool result = memory.hex2bin(string hex, uint dstAddress, uint size)` | Replaced by built-in MoonLoader functions in updates |
-| `0C24` | — | Implemented natively in Lua |
-| `0C25` | — | Implemented natively in Lua |
 | `0C26` | `string.upper` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C27` | — | Implemented natively in Lua |
 | `0C28` | `string.lower` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C29` | — | Implemented natively in Lua |
 | `0C2A` | `string.find` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C2B` | — | Implemented natively in Lua |
-| `0C2C` | — | Implemented natively in Lua |
 | `0C2D` | `string.reverse` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C2E` | — | Implemented natively in Lua |
 | `0C2F` | `tonumber` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C30` | — | Only 0C32 and 0C33 equivalents kept |
-| `0C31` | — | Only 0C32 and 0C33 equivalents kept |
 | `0C32` | `float w, float x, float y, float z = convertMatrixToQuaternion(float rightX, float rightY, float rightZ, float frontX, float frontY, float frontZ, float upX, float upY, float upZ)` | Replaced by built-in MoonLoader functions in updates |
 | `0C33` | `float rightX, float rightY, float rightZ, float frontX, float frontY, float frontZ, float upX, float upY, float upZ = convertQuaternionToMatrix(float w, float x, float y, float z)` | Replaced by built-in MoonLoader functions in updates |
-| `0C34` | — | Use modules (require) or EXPORTS / import() |
-| `0C35` | — | Use modules (require) or EXPORTS / import() |
-| `0C36` | — | Use modules (require) or EXPORTS / import() |
-| `0C37` | — | Use modules (require) or EXPORTS / import() |
-| `0C38` | — | Use modules (require) or EXPORTS / import() |
-| `0C39` | — | Use modules (require) or EXPORTS / import() |
-| `0C3A` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0C3B` | `renderBegin(int type)` | Replaced by built-in MoonLoader functions in updates |
 | `0C3C` | `renderEnd()` | Replaced by built-in MoonLoader functions in updates |
 | `0C3D` | `renderColor(uint color)` | Replaced by built-in MoonLoader functions in updates |
@@ -2301,17 +1867,12 @@
 | `0C5D` | `bool result = sampTextdrawIsExists(int id)` |  |
 | `0C5E` | `sampTextdrawDelete(int id)` |  |
 | `0C5F` | `bool result = isSampfuncsGlobalVarDefined(zstring var)` |  |
-| `0C60` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0C61` | `bool read, bool write = getSampfuncsGlobalVarAccessForThread(zstring var, uint thread)` |  |
 | `0C62` | `runSampfuncsConsoleCommand(zstring cmd)` |  |
 | `0C63` | `bool result = sampfuncsRegisterConsoleCommand(zstring cmd, function func)` |  |
 | `0C64` | `bool result = sampfuncsUnregisterConsoleCommand(zstring cmd)` |  |
 | `0C65` | `int index = downloadUrlToFile(string url, string file, function statusCallback)` | Replaced by built-in MoonLoader functions in updates |
-| `0C66` | — | Track download status via downloadUrlToFile callback |
 | `0C67` | `os.getenv` | Not included; use standard Lua / MoonLoader equivalents |
-| `0C68` | — | Replaced by encoding module |
-| `0C69` | — | Replaced by encoding module |
-| `0C6A` | — | Unnecessary in Lua (arithmetic, SCM vars, thread control) |
 | `0C6B` | `uint thread = createScmThreadAtPointer(uint pointer, table args)` |  |
 | `0C6C` | `setScmThreadLocalVar(uint thread, int var, any value)` |  |
 | `0C6D` | `int value = getScmThreadLocalVar(uint thread, int var)` |  |
@@ -2321,16 +1882,6 @@
 | `0C71` | `uint address = getModuleProcAddress(string module, string proc)` | Replaced by built-in MoonLoader functions in updates |
 | `0C72` | `setVirtualKeyDown(int vkey, bool down)` | Replaced by built-in MoonLoader functions in updates |
 | `0C73` | `setCharKeyDown(int ckey, bool down)` | Replaced by built-in MoonLoader functions in updates |
-| `0C74` | — | Replaced by script threads (lua_thread) |
-| `0C75` | — | Replaced by script threads (lua_thread) |
-| `0C76` | — | Replaced by script threads (lua_thread) |
-| `0C77` | — | Replaced by script threads (lua_thread) |
-| `0C78` | — | Replaced by script threads (lua_thread) |
-| `0C79` | — | Replaced by script threads (lua_thread) |
-| `0C7A` | — | Replaced by script threads (lua_thread) |
-| `0C7B` | — | Replaced by script threads (lua_thread) |
-| `0C7C` | — | Replaced by script threads (lua_thread) |
-| `0C7D` | — | Track download status via downloadUrlToFile callback |
 | `0C7E` | `bool result = isSampfuncsConsoleActive()` |  |
 | `0C7F` | `sampSetClientCommandDescription(zstring cmd, zstring text)` |  |
 | `0C80` | `setSampfuncsConsoleCommandDescription(zstring cmd, zstring text)` |  |
