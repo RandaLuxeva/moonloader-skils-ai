@@ -2,6 +2,12 @@
   "name": "moonloader-dev",
   "displayName": "MoonLoader & MonetLoader Dev",
   "version": "2.1.0",
+  "author": {
+    "name": "RandaLuxeva",
+    "url": "https://github.com/RandaLuxeva"
+  },
+  "homepage": "https://github.com/RandaLuxeva/moonloader-skils-ai",
+  "repository": "https://github.com/RandaLuxeva/moonloader-skils-ai",
   "description": "Token-efficient A-to-Z LuaJIT scripting skill and lookup encyclopedia for GTA San Andreas and SA-MP on PC (MoonLoader) and Android (MonetLoader), covering conditionals, mimgui, SAMPFUNCS, SAMP.Lua, RakLua, CEF packet 220, SAMemory, and Android widgets.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
