@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/RandaLuxeva/moonloader-skils-ai",
   "repository": "https://github.com/RandaLuxeva/moonloader-skils-ai",
-  "description": "Token-efficient A-to-Z LuaJIT scripting skill and lookup encyclopedia for GTA San Andreas and SA-MP on PC (MoonLoader) and Android (MonetLoader), covering conditionals, mimgui, SAMPFUNCS, SAMP.Lua, RakLua, CEF packet 220, SAMemory, and Android widgets.",
+  "description": "LuaJIT scripting skill and API reference for GTA San Andreas and SA-MP on PC (MoonLoader) and Android (MonetLoader).",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Create a cross-platform mimgui menu and DrawList overlay for PC MoonLoader and Android MonetLoader",
