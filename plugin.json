@@ -1,0 +1,12 @@
+{
+  "name": "moonloader-dev",
+  "displayName": "MoonLoader & MonetLoader Dev",
+  "version": "2.1.0",
+  "description": "Token-efficient A-to-Z LuaJIT scripting skill and lookup encyclopedia for GTA San Andreas and SA-MP on PC (MoonLoader) and Android (MonetLoader), covering conditionals, mimgui, SAMPFUNCS, SAMP.Lua, RakLua, CEF packet 220, SAMemory, and Android widgets.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Create a cross-platform mimgui menu and DrawList overlay for PC MoonLoader and Android MonetLoader",
+    "Write a SAMP.Lua / RakNet script to hook sync packets, dialogs, or CEF packet 220",
+    "Build a GTA SA vehicle, ped, camera, or waypoint automation script for MoonLoader"
+  ]
+}
